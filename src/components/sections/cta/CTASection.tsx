@@ -499,8 +499,15 @@ export function CTASection() {
               animate="visible"
               className="space-y-6"
             >
-              <Card className="glassmorphism border-white/20">
-                <CardContent className="p-8">
+              <Card className="glassmorphism border-white/20 overflow-hidden">
+                <div className="absolute inset-0 opacity-5">
+                  <img
+                    src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                    alt=""
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <CardContent className="p-8 relative z-10">
                   <h3 className="text-2xl font-bold text-primary-foreground mb-6">
                     Или свяжитесь со мной напрямую
                   </h3>

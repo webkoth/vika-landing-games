@@ -187,11 +187,22 @@ export function TestimonialsSection() {
                         <Play className="w-6 h-6 text-primary ml-1" />
                       </motion.div>
                     </div>
-                    <div className="absolute bottom-4 left-4 text-white">
-                      <p className="text-sm opacity-80">Видеоотзыв</p>
-                      <p className="font-semibold">
-                        {videoTestimonials[currentTestimonial]?.name}, {videoTestimonials[currentTestimonial]?.age} лет
-                      </p>
+                    <div className="absolute bottom-4 left-4 text-white flex items-center gap-3">
+                      <img
+                        src={`https://images.unsplash.com/photo-${1544005313 + currentTestimonial}?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80`}
+                        alt={videoTestimonials[currentTestimonial]?.name}
+                        className="w-10 h-10 rounded-full object-cover border-2 border-white/50"
+                        onError={(e) => {
+                          const target = e.target as HTMLImageElement;
+                          target.src = `https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80`;
+                        }}
+                      />
+                      <div>
+                        <p className="text-sm opacity-80">Видеоотзыв</p>
+                        <p className="font-semibold">
+                          {videoTestimonials[currentTestimonial]?.name}, {videoTestimonials[currentTestimonial]?.age} лет
+                        </p>
+                      </div>
                     </div>
                   </div>
 
@@ -283,11 +294,27 @@ export function TestimonialsSection() {
                     <CardContent className="p-6">
                       <div className="mb-4">
                         <div className="flex items-center justify-between mb-3">
-                          <div>
-                            <h4 className="font-bold">
-                              {testimonial.name}{testimonial.age && `, ${testimonial.age} лет`}
-                            </h4>
-                            <p className="text-sm text-muted-foreground">{testimonial.gameType}</p>
+                          <div className="flex items-center gap-3">
+                            <img
+                              src={`https://images.unsplash.com/photo-${1494790108035 + testimonial.id}?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80`}
+                              alt={testimonial.name}
+                              className="w-12 h-12 rounded-full object-cover border-2 border-primary/20"
+                              onError={(e) => {
+                                const target = e.target as HTMLImageElement;
+                                const fallbacks = [
+                                  'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80',
+                                  'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80',
+                                  'https://images.unsplash.com/photo-1544005313-94dc0da467d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80'
+                                ];
+                                target.src = fallbacks[testimonial.id % fallbacks.length];
+                              }}
+                            />
+                            <div>
+                              <h4 className="font-bold">
+                                {testimonial.name}{testimonial.age && `, ${testimonial.age} лет`}
+                              </h4>
+                              <p className="text-sm text-muted-foreground">{testimonial.gameType}</p>
+                            </div>
                           </div>
                           <div className="flex items-center gap-1">
                             {[...Array(5)].map((_, i) => (

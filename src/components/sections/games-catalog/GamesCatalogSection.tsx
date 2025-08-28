@@ -253,6 +253,14 @@ export function GamesCatalogSection() {
               const FormatIcon = formatIcons[game.format];
               const isHovered = hoveredGame === game.id;
 
+              // Game theme images
+              const gameImages = {
+                relationships: 'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80',
+                money: 'https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80',
+                health: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80',
+                'self-realization': 'https://images.unsplash.com/photo-1499209974431-9dddcece7f88?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80'
+              };
+
               return (
                 <motion.div
                   key={game.id}
@@ -266,8 +274,17 @@ export function GamesCatalogSection() {
                   onHoverEnd={() => setHoveredGame(null)}
                   className="h-full"
                 >
-                  <Card className="h-full glassmorphism-card hover:shadow-2xl transition-all duration-300 group cursor-pointer glassmorphism-hover">
-                    <CardContent className="p-6 flex flex-col h-full">
+                  <Card className="h-full glassmorphism-card hover:shadow-2xl transition-all duration-300 group cursor-pointer glassmorphism-hover overflow-hidden">
+                    {/* Background Image */}
+                    <div className="absolute inset-0 opacity-5">
+                      <img
+                        src={gameImages[game.category]}
+                        alt=""
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    
+                    <CardContent className="p-6 flex flex-col h-full relative z-10">
                       {/* Header */}
                       <div className="flex items-start justify-between mb-4">
                         <div className="flex items-center gap-2">

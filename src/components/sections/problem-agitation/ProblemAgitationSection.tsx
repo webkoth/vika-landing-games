@@ -63,7 +63,15 @@ export function ProblemAgitationSection() {
   return (
     <section id="agitation" className="py-20 relative overflow-hidden">
       {/* Background pattern */}
-      <div className="absolute inset-0"></div>
+      <div className="absolute inset-0">
+        <div
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-5"
+          style={{
+            backgroundImage: `url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')`
+          }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-destructive/5 via-transparent to-primary/5" />
+      </div>
       
       <div className="relative z-10 container mx-auto px-4">
         <motion.div

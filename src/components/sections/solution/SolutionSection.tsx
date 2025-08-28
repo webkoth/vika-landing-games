@@ -167,8 +167,15 @@ export function SolutionSection() {
                 <Card className="glassmorphism-card gradient-accent border-primary/20">
                   <CardContent className="p-8">
                     <div className="mb-6">
-                      <div className="w-20 h-20 glassmorphism rounded-full flex items-center justify-center mb-4">
-                        <Heart className="w-10 h-10 text-primary" />
+                      <div className="relative mb-6">
+                        <img
+                          src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+                          alt="Виктория - практикующий психолог"
+                          className="w-24 h-24 rounded-full object-cover mx-auto border-4 border-primary/20"
+                        />
+                        <div className="absolute -bottom-2 -right-2 w-8 h-8 glassmorphism rounded-full flex items-center justify-center">
+                          <Heart className="w-4 h-4 text-primary" />
+                        </div>
                       </div>
                       <h3 className="text-xl font-bold mb-4">
                         Виктория, ваш проводник в мир изменений

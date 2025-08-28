@@ -249,8 +249,15 @@ export function AuthoritySection() {
               <Card className="glassmorphism-card gradient-accent border-primary/20">
                 <CardContent className="p-8">
                   <div className="flex items-center gap-4 mb-6">
-                    <div className="w-16 h-16 gradient-primary rounded-full flex items-center justify-center text-primary-foreground font-bold text-xl">
-                      В
+                    <div className="relative">
+                      <img
+                        src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"
+                        alt="Виктория - практикующий психолог"
+                        className="w-16 h-16 rounded-full object-cover border-3 border-primary/30"
+                      />
+                      <div className="absolute -bottom-1 -right-1 w-5 h-5 gradient-primary rounded-full flex items-center justify-center">
+                        <Award className="w-3 h-3 text-primary-foreground" />
+                      </div>
                     </div>
                     <div>
                       <h3 className="text-xl font-bold">Виктория</h3>
