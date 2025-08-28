@@ -73,8 +73,14 @@ export function SolutionSection() {
   };
 
   return (
-    <section id="solution" className="py-20">
-      <div className="container mx-auto px-4">
+    <section id="solution" className="py-20 relative overflow-hidden">
+      {/* Animated background elements */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute top-40 right-20 w-32 h-32 bg-primary/10 rounded-full opacity-40 blur-xl" />
+        <div className="absolute bottom-20 left-10 w-24 h-24 bg-accent/20 rounded-full opacity-30 blur-xl" />
+      </div>
+      
+      <div className="relative z-10 container mx-auto px-4">
         <motion.div
           variants={containerVariants}
           initial="hidden"

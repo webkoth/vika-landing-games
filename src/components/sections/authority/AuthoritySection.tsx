@@ -155,8 +155,14 @@ export function AuthoritySection() {
   };
 
   return (
-    <section id="authority" className="py-20">
-      <div className="container mx-auto px-4">
+    <section id="authority" className="py-20 relative overflow-hidden">
+      {/* Animated background elements */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute top-1/4 right-20 w-32 h-32 bg-primary/10 rounded-full opacity-40 blur-xl" />
+        <div className="absolute bottom-40 left-10 w-24 h-24 bg-accent/20 rounded-full opacity-30 blur-xl" />
+      </div>
+      
+      <div className="relative z-10 container mx-auto px-4">
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -165,7 +171,7 @@ export function AuthoritySection() {
           className="text-center mb-16"
         >
           <motion.div variants={itemVariants} className="mb-6">
-            <Badge variant="outline" className="bg-yellow-50 text-yellow-600 border-yellow-200 px-4 py-2">
+            <Badge variant="outline" className="glassmorphism border-primary/30 px-4 py-2">
               <Award className="w-4 h-4 mr-2" />
               Профессиональный опыт
             </Badge>
@@ -176,7 +182,7 @@ export function AuthoritySection() {
             className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6"
           >
             Почему мне доверяют{' '}
-            <span className="text-yellow-600">сложные жизненные истории</span>
+            <span className="text-gradient">сложные жизненные истории</span>
           </motion.h2>
 
           <motion.p 
@@ -206,10 +212,10 @@ export function AuthoritySection() {
                 whileHover={{ y: -5 }}
                 transition={{ duration: 0.2 }}
               >
-                <Card className="text-center hover:shadow-lg transition-shadow duration-300">
+                <Card className="glassmorphism-card hover:shadow-2xl transition-all duration-300">
                   <CardContent className="p-6">
-                    <div className="w-12 h-12 bg-yellow-100 rounded-xl flex items-center justify-center mx-auto mb-4">
-                      <IconComponent className="w-6 h-6 text-yellow-600" />
+                    <div className="w-12 h-12 glassmorphism rounded-xl flex items-center justify-center mx-auto mb-4">
+                      <IconComponent className="w-6 h-6 text-primary" />
                     </div>
                     <div className="text-3xl font-bold mb-2">
                       <AnimatedCounter 
@@ -260,15 +266,15 @@ export function AuthoritySection() {
 
                   <div className="space-y-3 text-sm text-muted-foreground">
                     <div className="flex items-center gap-2">
-                      <Star className="w-4 h-4 text-yellow-500" />
+                      <Star className="w-4 h-4 text-primary" />
                       <span>Специализация: семейная терапия, расстановки, трансформационные игры</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Award className="w-4 h-4 text-yellow-500" />
+                      <Award className="w-4 h-4 text-primary" />
                       <span>Образование: МГУ, повышение квалификации в Европе</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <BookOpen className="w-4 h-4 text-yellow-500" />
+                      <BookOpen className="w-4 h-4 text-primary" />
                       <span>Автор курса &quot;Игры для жизни&quot;, ведущая семинаров</span>
                     </div>
                   </div>

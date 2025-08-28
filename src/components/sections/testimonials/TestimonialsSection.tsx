@@ -89,8 +89,14 @@ export function TestimonialsSection() {
   };
 
   return (
-    <section id="testimonials" className="py-20 bg-white">
-      <div className="container mx-auto px-4">
+    <section id="testimonials" className="py-20 relative overflow-hidden">
+      {/* Animated background elements */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute top-20 left-20 w-40 h-40 bg-accent/10 rounded-full opacity-50 blur-xl" />
+        <div className="absolute bottom-20 right-10 w-28 h-28 bg-primary/15 rounded-full opacity-40 blur-xl" />
+      </div>
+      
+      <div className="relative z-10 container mx-auto px-4">
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -99,7 +105,7 @@ export function TestimonialsSection() {
           className="text-center mb-12"
         >
           <motion.div variants={itemVariants} className="mb-6">
-            <Badge variant="outline" className="bg-emerald-50 text-emerald-600 border-emerald-200 px-4 py-2">
+            <Badge variant="outline" className="glassmorphism border-primary/30 px-4 py-2">
               <Heart className="w-4 h-4 mr-2" />
               Отзывы клиентов
             </Badge>
@@ -219,7 +225,7 @@ export function TestimonialsSection() {
                     exit={{ opacity: 0, x: -20 }}
                     transition={{ duration: 0.3 }}
                   >
-                    <Card className="border-none shadow-lg">
+                    <Card className="glassmorphism-card">
                       <CardContent className="p-8">
                         <div className="mb-6">
                           <Badge className="mb-4">
@@ -273,7 +279,7 @@ export function TestimonialsSection() {
                   whileHover={{ y: -5 }}
                   transition={{ duration: 0.2 }}
                 >
-                  <Card className="h-full hover:shadow-lg transition-shadow duration-300">
+                  <Card className="glassmorphism-card h-full hover:shadow-2xl transition-all duration-300">
                     <CardContent className="p-6">
                       <div className="mb-4">
                         <div className="flex items-center justify-between mb-3">
@@ -333,7 +339,7 @@ export function TestimonialsSection() {
                     exit="exit"
                     transition={{ duration: 0.3 }}
                   >
-                    <Card className="overflow-hidden">
+                    <Card className="glassmorphism-card overflow-hidden">
                       <CardContent className="p-8">
                         <div className="text-center mb-8">
                           <Badge 
@@ -398,13 +404,13 @@ export function TestimonialsSection() {
                   onClick={prevCase}
                   className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 glassmorphism rounded-full shadow-lg flex items-center justify-center glassmorphism-hover transition-colors"
                 >
-                  <ChevronLeft className="w-5 h-5 text-slate-600" />
+                  <ChevronLeft className="w-5 h-5 text-muted-foreground" />
                 </button>
                 <button
                   onClick={nextCase}
                   className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 glassmorphism rounded-full shadow-lg flex items-center justify-center glassmorphism-hover transition-colors"
                 >
-                  <ChevronRight className="w-5 h-5 text-slate-600" />
+                  <ChevronRight className="w-5 h-5 text-muted-foreground" />
                 </button>
 
                 {/* Dots */}

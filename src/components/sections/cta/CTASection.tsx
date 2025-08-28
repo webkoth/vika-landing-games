@@ -1,17 +1,17 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
-import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { 
-  Calendar, 
-  MessageCircle, 
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import {
+  Calendar,
+  MessageCircle,
   Heart,
   Phone,
   Mail,
@@ -19,64 +19,64 @@ import {
   Clock,
   Gift,
   Sparkles,
-  CheckCircle2
-} from 'lucide-react';
+  CheckCircle2,
+} from "lucide-react";
 
 // Form validation schemas
 const gameBookingSchema = z.object({
-  name: z.string().min(2, 'Имя должно содержать минимум 2 символа'),
-  phone: z.string().min(10, 'Введите корректный номер телефона'),
-  email: z.string().email('Введите корректный email'),
-  gameType: z.string().min(1, 'Выберите тип игры'),
-  message: z.string().optional()
+  name: z.string().min(2, "Имя должно содержать минимум 2 символа"),
+  phone: z.string().min(10, "Введите корректный номер телефона"),
+  email: z.string().email("Введите корректный email"),
+  gameType: z.string().min(1, "Выберите тип игры"),
+  message: z.string().optional(),
 });
 
 const consultationSchema = z.object({
-  name: z.string().min(2, 'Имя должно содержать минимум 2 символа'),
-  phone: z.string().min(10, 'Введите корректный номер телефона'),
-  preferredTime: z.string().min(1, 'Выберите удобное время'),
-  question: z.string().optional()
+  name: z.string().min(2, "Имя должно содержать минимум 2 символа"),
+  phone: z.string().min(10, "Введите корректный номер телефона"),
+  preferredTime: z.string().min(1, "Выберите удобное время"),
+  question: z.string().optional(),
 });
 
 type GameBookingData = z.infer<typeof gameBookingSchema>;
 type ConsultationData = z.infer<typeof consultationSchema>;
 
 export function CTASection() {
-  const [activeForm, setActiveForm] = useState<'game' | 'consultation'>('game');
+  const [activeForm, setActiveForm] = useState<"game" | "consultation">("game");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   const gameForm = useForm<GameBookingData>({
-    resolver: zodResolver(gameBookingSchema)
+    resolver: zodResolver(gameBookingSchema),
   });
 
   const consultationForm = useForm<ConsultationData>({
-    resolver: zodResolver(consultationSchema)
+    resolver: zodResolver(consultationSchema),
   });
 
   const gameTypes = [
-    'Семейная расстановка',
-    'Денежный код',
-    'Мудрость тела',
-    'Поиск предназначения',
-    'Игра отношений',
-    'Исцеление внутреннего ребенка',
-    'Не знаю, помогите выбрать'
+    "Семейная расстановка",
+    "Денежный код",
+    "Мудрость тела",
+    "Поиск предназначения",
+    "Игра отношений",
+    "Исцеление внутреннего ребенка",
+    "Не знаю, помогите выбрать",
   ];
 
   const timeSlots = [
-    'Утром (9:00-12:00)',
-    'Днем (12:00-15:00)',
-    'Вечером (15:00-18:00)',
-    'Выходные',
-    'Любое время'
+    "Утром (9:00-12:00)",
+    "Днем (12:00-15:00)",
+    "Вечером (15:00-18:00)",
+    "Выходные",
+    "Любое время",
   ];
 
   const onGameSubmit = async (data: GameBookingData) => {
     setIsSubmitting(true);
     // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    console.log('Game booking:', data);
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+    console.log("Game booking:", data);
     setIsSubmitted(true);
     setIsSubmitting(false);
   };
@@ -84,8 +84,8 @@ export function CTASection() {
   const onConsultationSubmit = async (data: ConsultationData) => {
     setIsSubmitting(true);
     // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    console.log('Consultation booking:', data);
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+    console.log("Consultation booking:", data);
     setIsSubmitted(true);
     setIsSubmitting(false);
   };
@@ -96,9 +96,9 @@ export function CTASection() {
       opacity: 1,
       transition: {
         duration: 0.5,
-        staggerChildren: 0.1
-      }
-    }
+        staggerChildren: 0.1,
+      },
+    },
   };
 
   const itemVariants = {
@@ -106,8 +106,8 @@ export function CTASection() {
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.5 }
-    }
+      transition: { duration: 0.5 },
+    },
   };
 
   if (isSubmitted) {
@@ -125,20 +125,21 @@ export function CTASection() {
                 <motion.div
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
-                  transition={{ delay: 0.2, type: 'spring', stiffness: 200 }}
+                  transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
                   className="w-20 h-20 glassmorphism rounded-full flex items-center justify-center mx-auto mb-6"
                 >
                   <CheckCircle2 className="w-10 h-10 text-primary" />
                 </motion.div>
-                
+
                 <h2 className="text-3xl font-bold mb-4">
                   Заявка отправлена! ✨
                 </h2>
-                
+
                 <p className="text-lg text-muted-foreground mb-6">
-                  Спасибо за доверие! Я свяжусь с вами в течение 2 часов для уточнения деталей.
+                  Спасибо за доверие! Я свяжусь с вами в течение 2 часов для
+                  уточнения деталей.
                 </p>
-                
+
                 <div className="space-y-3 text-sm text-muted-foreground mb-6">
                   <div className="flex items-center justify-center gap-2">
                     <Phone className="w-4 h-4" />
@@ -151,7 +152,8 @@ export function CTASection() {
                 </div>
 
                 <p className="text-sm text-muted-foreground italic">
-                  &quot;Каждое путешествие начинается с одного шага. Вы уже сделали его!&quot; 💙
+                  &quot;Каждое путешествие начинается с одного шага. Вы уже
+                  сделали его!&quot; 💙
                 </p>
               </CardContent>
             </Card>
@@ -162,23 +164,34 @@ export function CTASection() {
   }
 
   return (
-    <section id="cta" className="py-20 gradient-accent relative overflow-hidden">
+    <section
+      id="cta"
+      className="py-20 gradient-accent relative overflow-hidden"
+    >
       {/* Background elements */}
       <div className="absolute inset-0 overflow-hidden">
         <motion.div
-          animate={{ 
+          animate={{
             y: [-20, 20, -20],
-            x: [-10, 10, -10]
+            x: [-10, 10, -10],
           }}
-          transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' as const }}
+          transition={{
+            duration: 6,
+            repeat: Infinity,
+            ease: "easeInOut" as const,
+          }}
           className="absolute top-20 left-10 w-32 h-32 bg-primary/10 rounded-full blur-xl"
         />
         <motion.div
-          animate={{ 
+          animate={{
             y: [20, -20, 20],
-            x: [10, -10, 10]
+            x: [10, -10, 10],
           }}
-          transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' as const }}
+          transition={{
+            duration: 8,
+            repeat: Infinity,
+            ease: "easeInOut" as const,
+          }}
           className="absolute bottom-20 right-10 w-24 h-24 bg-accent/20 rounded-full blur-xl"
         />
       </div>
@@ -198,21 +211,20 @@ export function CTASection() {
             </Badge>
           </motion.div>
 
-          <motion.h2 
+          <motion.h2
             variants={itemVariants}
             className="text-3xl md:text-4xl lg:text-5xl font-bold text-primary-foreground mb-6"
           >
-            Готовы играть в{' '}
-            <span className="text-gradient">
-              свою лучшую жизнь?
-            </span>
+            Готовы играть в{" "}
+            <span className="text-green-400">свою лучшую жизнь?</span>
           </motion.h2>
 
-          <motion.p 
+          <motion.p
             variants={itemVariants}
             className="text-xl text-primary-foreground/80 max-w-3xl mx-auto mb-8"
           >
-            Есть силы. Есть выход. Всегда! Выберите удобный для вас способ связи.
+            Есть силы. Есть выход. Всегда! Выберите удобный для вас способ
+            связи.
           </motion.p>
         </motion.div>
 
@@ -226,22 +238,22 @@ export function CTASection() {
         >
           <div className="glassmorphism rounded-xl p-1 inline-flex">
             <button
-              onClick={() => setActiveForm('game')}
+              onClick={() => setActiveForm("game")}
               className={`px-6 py-3 rounded-lg font-semibold transition-all duration-200 flex items-center gap-2 ${
-                activeForm === 'game'
-                  ? 'bg-primary-foreground text-primary shadow-lg'
-                  : 'text-primary-foreground hover:bg-white/10'
+                activeForm === "game"
+                  ? "bg-primary-foreground text-primary shadow-lg"
+                  : "text-primary-foreground hover:bg-white/10"
               }`}
             >
               <Calendar className="w-4 h-4" />
               Записаться на игру
             </button>
             <button
-              onClick={() => setActiveForm('consultation')}
+              onClick={() => setActiveForm("consultation")}
               className={`px-6 py-3 rounded-lg font-semibold transition-all duration-200 flex items-center gap-2 ${
-                activeForm === 'consultation'
-                  ? 'bg-primary-foreground text-primary shadow-lg'
-                  : 'text-primary-foreground hover:bg-white/10'
+                activeForm === "consultation"
+                  ? "bg-primary-foreground text-primary shadow-lg"
+                  : "text-primary-foreground hover:bg-white/10"
               }`}
             >
               <MessageCircle className="w-4 h-4" />
@@ -260,22 +272,26 @@ export function CTASection() {
             >
               <Card className="glassmorphism-card">
                 <CardContent className="p-8">
-                  {activeForm === 'game' ? (
+                  {activeForm === "game" ? (
                     <div>
                       <div className="mb-6">
                         <h3 className="text-2xl font-bold mb-2">
                           Запись на игру
                         </h3>
                         <p className="text-muted-foreground">
-                          Выберите игру и оставьте контакты. Я свяжусь с вами для уточнения деталей.
+                          Выберите игру и оставьте контакты. Я свяжусь с вами
+                          для уточнения деталей.
                         </p>
                       </div>
 
-                      <form onSubmit={gameForm.handleSubmit(onGameSubmit)} className="space-y-4">
+                      <form
+                        onSubmit={gameForm.handleSubmit(onGameSubmit)}
+                        className="space-y-4"
+                      >
                         <div>
                           <Input
                             placeholder="Ваше имя *"
-                            {...gameForm.register('name')}
+                            {...gameForm.register("name")}
                             className="h-12"
                           />
                           {gameForm.formState.errors.name && (
@@ -289,7 +305,7 @@ export function CTASection() {
                           <Input
                             placeholder="Телефон *"
                             type="tel"
-                            {...gameForm.register('phone')}
+                            {...gameForm.register("phone")}
                             className="h-12"
                           />
                           {gameForm.formState.errors.phone && (
@@ -303,7 +319,7 @@ export function CTASection() {
                           <Input
                             placeholder="Email *"
                             type="email"
-                            {...gameForm.register('email')}
+                            {...gameForm.register("email")}
                             className="h-12"
                           />
                           {gameForm.formState.errors.email && (
@@ -315,12 +331,14 @@ export function CTASection() {
 
                         <div>
                           <select
-                            {...gameForm.register('gameType')}
+                            {...gameForm.register("gameType")}
                             className="w-full h-12 px-3 rounded-md border border-muted bg-card text-foreground"
                           >
                             <option value="">Выберите тип игры *</option>
-                            {gameTypes.map(type => (
-                              <option key={type} value={type}>{type}</option>
+                            {gameTypes.map((type) => (
+                              <option key={type} value={type}>
+                                {type}
+                              </option>
                             ))}
                           </select>
                           {gameForm.formState.errors.gameType && (
@@ -333,14 +351,14 @@ export function CTASection() {
                         <div>
                           <textarea
                             placeholder="Опишите коротко вашу ситуацию (необязательно)"
-                            {...gameForm.register('message')}
+                            {...gameForm.register("message")}
                             rows={3}
                             className="w-full px-3 py-3 rounded-md border border-muted bg-card text-foreground resize-none"
                           />
                         </div>
 
-                        <Button 
-                          type="submit" 
+                        <Button
+                          type="submit"
                           className="w-full h-12 gradient-primary text-primary-foreground hover:shadow-xl font-semibold"
                           disabled={isSubmitting}
                         >
@@ -368,15 +386,21 @@ export function CTASection() {
                           </h3>
                         </div>
                         <p className="text-muted-foreground">
-                          15 минут, чтобы понять, подходят ли вам игровые методики.
+                          15 минут, чтобы понять, подходят ли вам игровые
+                          методики.
                         </p>
                       </div>
 
-                      <form onSubmit={consultationForm.handleSubmit(onConsultationSubmit)} className="space-y-4">
+                      <form
+                        onSubmit={consultationForm.handleSubmit(
+                          onConsultationSubmit,
+                        )}
+                        className="space-y-4"
+                      >
                         <div>
                           <Input
                             placeholder="Ваше имя *"
-                            {...consultationForm.register('name')}
+                            {...consultationForm.register("name")}
                             className="h-12"
                           />
                           {consultationForm.formState.errors.name && (
@@ -390,7 +414,7 @@ export function CTASection() {
                           <Input
                             placeholder="Телефон *"
                             type="tel"
-                            {...consultationForm.register('phone')}
+                            {...consultationForm.register("phone")}
                             className="h-12"
                           />
                           {consultationForm.formState.errors.phone && (
@@ -402,17 +426,22 @@ export function CTASection() {
 
                         <div>
                           <select
-                            {...consultationForm.register('preferredTime')}
+                            {...consultationForm.register("preferredTime")}
                             className="w-full h-12 px-3 rounded-md border border-muted bg-card text-foreground"
                           >
                             <option value="">Удобное время для звонка *</option>
-                            {timeSlots.map(slot => (
-                              <option key={slot} value={slot}>{slot}</option>
+                            {timeSlots.map((slot) => (
+                              <option key={slot} value={slot}>
+                                {slot}
+                              </option>
                             ))}
                           </select>
                           {consultationForm.formState.errors.preferredTime && (
                             <p className="text-red-500 text-sm mt-1">
-                              {consultationForm.formState.errors.preferredTime.message}
+                              {
+                                consultationForm.formState.errors.preferredTime
+                                  .message
+                              }
                             </p>
                           )}
                         </div>
@@ -420,14 +449,14 @@ export function CTASection() {
                         <div>
                           <textarea
                             placeholder="Ваш главный вопрос (необязательно)"
-                            {...consultationForm.register('question')}
+                            {...consultationForm.register("question")}
                             rows={3}
                             className="w-full px-3 py-3 rounded-md border border-muted bg-card text-foreground resize-none"
                           />
                         </div>
 
-                        <Button 
-                          type="submit" 
+                        <Button
+                          type="submit"
                           className="w-full h-12 gradient-primary text-primary-foreground font-semibold hover:shadow-xl"
                           disabled={isSubmitting}
                         >
@@ -475,7 +504,7 @@ export function CTASection() {
                   <h3 className="text-2xl font-bold text-primary-foreground mb-6">
                     Или свяжитесь со мной напрямую
                   </h3>
-                  
+
                   <div className="space-y-4">
                     <div className="flex items-center gap-3 text-primary-foreground">
                       <div className="w-10 h-10 glassmorphism rounded-lg flex items-center justify-center">
@@ -483,7 +512,9 @@ export function CTASection() {
                       </div>
                       <div>
                         <p className="font-semibold">+7 (999) 123-45-67</p>
-                        <p className="text-primary-foreground/70 text-sm">WhatsApp, Telegram, звонок</p>
+                        <p className="text-primary-foreground/70 text-sm">
+                          WhatsApp, Telegram, звонок
+                        </p>
                       </div>
                     </div>
 
@@ -492,8 +523,12 @@ export function CTASection() {
                         <Mail className="w-5 h-5" />
                       </div>
                       <div>
-                        <p className="font-semibold">victoria@transformgames.ru</p>
-                        <p className="text-primary-foreground/70 text-sm">Отвечаю в течение 2 часов</p>
+                        <p className="font-semibold">
+                          victoria@transformgames.ru
+                        </p>
+                        <p className="text-primary-foreground/70 text-sm">
+                          Отвечаю в течение 2 часов
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -508,8 +543,9 @@ export function CTASection() {
                       Особый подарок
                     </h4>
                     <p className="text-primary-foreground/70 text-sm leading-relaxed">
-                      Каждый, кто запишется на игру в течение этой недели, 
-                      получает в подарок мини-книгу &quot;5 шагов к внутренней гармонии&quot;
+                      Каждый, кто запишется на игру в течение этой недели,
+                      получает в подарок мини-книгу &quot;5 шагов к внутренней
+                      гармонии&quot;
                     </p>
                   </div>
                 </CardContent>

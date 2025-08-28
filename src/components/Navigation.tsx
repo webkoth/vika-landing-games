@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { ContactForm } from '@/components/ContactForm';
+import { ThemeToggle } from '@/components/theme-toggle';
 import { Menu, X } from 'lucide-react';
 
 export function Navigation() {
@@ -50,6 +51,7 @@ export function Navigation() {
                 {link.label}
               </Button>
             ))}
+            <ThemeToggle />
             <ContactForm 
               buttonText="Записаться" 
               buttonClassName={scrolled ? "bg-primary text-primary-foreground hover:bg-primary/90" : "bg-white text-primary hover:bg-white/90"}

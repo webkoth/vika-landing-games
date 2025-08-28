@@ -1,51 +1,58 @@
-'use client';
+"use client";
 
-import { useState, useMemo } from 'react';
-import { motion } from 'framer-motion';
-import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Input } from '@/components/ui/input';
-import { 
+import { useState, useMemo } from "react";
+import { motion } from "framer-motion";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from '@/components/ui/accordion';
-import { 
-  Search, 
-  Shield, 
-  HelpCircle, 
+} from "@/components/ui/accordion";
+import {
+  Search,
+  Shield,
+  HelpCircle,
   CheckCircle2,
   Lightbulb,
-  MessageCircle
-} from 'lucide-react';
-import { FAQ_ITEMS, FAQ_CATEGORIES, POPULAR_FAQ_IDS } from '@/lib/constants/faq';
+  MessageCircle,
+} from "lucide-react";
+import {
+  FAQ_ITEMS,
+  FAQ_CATEGORIES,
+  POPULAR_FAQ_IDS,
+} from "@/lib/constants/faq";
 
 export function FAQSection() {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState<string>("all");
 
   const filteredFAQs = useMemo(() => {
     let filtered = FAQ_ITEMS;
 
     // Filter by category
-    if (selectedCategory !== 'all') {
-      filtered = filtered.filter(item => item.category === selectedCategory);
+    if (selectedCategory !== "all") {
+      filtered = filtered.filter((item) => item.category === selectedCategory);
     }
 
     // Filter by search query
     if (searchQuery.trim()) {
       const query = searchQuery.toLowerCase();
-      filtered = filtered.filter(item => 
-        item.question.toLowerCase().includes(query) ||
-        item.answer.toLowerCase().includes(query)
+      filtered = filtered.filter(
+        (item) =>
+          item.question.toLowerCase().includes(query) ||
+          item.answer.toLowerCase().includes(query),
       );
     }
 
     return filtered;
   }, [searchQuery, selectedCategory]);
 
-  const popularFAQs = FAQ_ITEMS.filter(item => POPULAR_FAQ_IDS.includes(item.id));
+  const popularFAQs = FAQ_ITEMS.filter((item) =>
+    POPULAR_FAQ_IDS.includes(item.id),
+  );
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -53,9 +60,9 @@ export function FAQSection() {
       opacity: 1,
       transition: {
         duration: 0.5,
-        staggerChildren: 0.1
-      }
-    }
+        staggerChildren: 0.1,
+      },
+    },
   };
 
   const itemVariants = {
@@ -63,20 +70,26 @@ export function FAQSection() {
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.5 }
-    }
+      transition: { duration: 0.5 },
+    },
   };
 
   const categoryIcons = {
     method: Lightbulb,
     process: MessageCircle,
     results: CheckCircle2,
-    practical: HelpCircle
+    practical: HelpCircle,
   };
 
   return (
-    <section id="faq" className="py-20">
-      <div className="container mx-auto px-4">
+    <section id="faq" className="py-20 relative overflow-hidden">
+      {/* Animated background elements */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute top-32 right-10 w-36 h-36 bg-primary/10 rounded-full opacity-40 blur-xl" />
+        <div className="absolute bottom-32 left-20 w-28 h-28 bg-accent/20 rounded-full opacity-30 blur-xl" />
+      </div>
+
+      <div className="relative z-10 container mx-auto px-4">
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -85,24 +98,28 @@ export function FAQSection() {
           className="text-center mb-12"
         >
           <motion.div variants={itemVariants} className="mb-6">
-            <Badge variant="outline" className="glassmorphism border-primary/30 px-4 py-2">
+            <Badge
+              variant="outline"
+              className="glassmorphism border-primary/30 px-4 py-2"
+            >
               <HelpCircle className="w-4 h-4 mr-2" />
               Честные ответы
             </Badge>
           </motion.div>
 
-          <motion.h2 
+          <motion.h2
             variants={itemVariants}
             className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6"
           >
             <span className="text-gradient">Развеиваем сомнения</span>
           </motion.h2>
 
-          <motion.p 
+          <motion.p
             variants={itemVariants}
             className="text-xl text-muted-foreground max-w-3xl mx-auto"
           >
-            Все ваши вопросы и возражения я слышала множество раз. Вот честные ответы на самые важные из них.
+            Все ваши вопросы и возражения я слышала множество раз. Вот честные
+            ответы на самые важные из них.
           </motion.p>
         </motion.div>
 
@@ -114,7 +131,7 @@ export function FAQSection() {
           viewport={{ once: true, amount: 0.5 }}
           className="max-w-4xl mx-auto mb-12"
         >
-          <div className="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
+          <div className="glassmorphism rounded-xl p-6">
             {/* Search */}
             <div className="relative mb-6">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
@@ -131,25 +148,26 @@ export function FAQSection() {
               <p className="text-sm font-semibold mb-3">Категории:</p>
               <div className="flex flex-wrap gap-2">
                 <button
-                  onClick={() => setSelectedCategory('all')}
+                  onClick={() => setSelectedCategory("all")}
                   className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
-                    selectedCategory === 'all'
-                      ? 'gradient-primary text-primary-foreground'
-                      : 'glassmorphism text-muted-foreground hover:bg-muted'
+                    selectedCategory === "all"
+                      ? "gradient-primary text-primary-foreground"
+                      : "glassmorphism text-muted-foreground hover:bg-muted"
                   }`}
                 >
                   Все вопросы
                 </button>
                 {Object.entries(FAQ_CATEGORIES).map(([key, label]) => {
-                  const IconComponent = categoryIcons[key as keyof typeof categoryIcons];
+                  const IconComponent =
+                    categoryIcons[key as keyof typeof categoryIcons];
                   return (
                     <button
                       key={key}
                       onClick={() => setSelectedCategory(key)}
                       className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5 ${
                         selectedCategory === key
-                          ? 'gradient-primary text-primary-foreground'
-                          : 'glassmorphism text-muted-foreground hover:bg-muted'
+                          ? "gradient-primary text-primary-foreground"
+                          : "glassmorphism text-muted-foreground hover:bg-muted"
                       }`}
                     >
                       <IconComponent className="w-3.5 h-3.5" />
@@ -163,10 +181,25 @@ export function FAQSection() {
             {/* Results counter */}
             <div className="mt-4 text-center">
               <span className="text-sm text-muted-foreground">
-                {searchQuery || selectedCategory !== 'all' ? (
-                  <>Найдено: <span className="font-semibold text-primary">{filteredFAQs.length}</span> {filteredFAQs.length === 1 ? 'вопрос' : filteredFAQs.length < 5 ? 'вопроса' : 'вопросов'}</>
+                {searchQuery || selectedCategory !== "all" ? (
+                  <>
+                    Найдено:{" "}
+                    <span className="font-semibold text-primary">
+                      {filteredFAQs.length}
+                    </span>{" "}
+                    {filteredFAQs.length === 1
+                      ? "вопрос"
+                      : filteredFAQs.length < 5
+                        ? "вопроса"
+                        : "вопросов"}
+                  </>
                 ) : (
-                  <>Всего вопросов: <span className="font-semibold text-primary">{FAQ_ITEMS.length}</span></>
+                  <>
+                    Всего вопросов:{" "}
+                    <span className="font-semibold text-primary">
+                      {FAQ_ITEMS.length}
+                    </span>
+                  </>
                 )}
               </span>
             </div>
@@ -175,7 +208,7 @@ export function FAQSection() {
 
         <div className="max-w-4xl mx-auto">
           {/* Popular questions (only when no search/filter) */}
-          {!searchQuery && selectedCategory === 'all' && (
+          {!searchQuery && selectedCategory === "all" && (
             <motion.div
               variants={containerVariants}
               initial="hidden"
@@ -184,11 +217,11 @@ export function FAQSection() {
               className="mb-12"
             >
               <motion.div variants={itemVariants} className="mb-6">
-                <h3 className="text-2xl font-bold text-slate-800 text-center">
+                <h3 className="text-2xl font-bold text-center">
                   🔥 Самые популярные вопросы
                 </h3>
               </motion.div>
-              
+
               <Accordion type="single" collapsible className="space-y-4">
                 {popularFAQs.map((item, index) => (
                   <motion.div
@@ -196,25 +229,23 @@ export function FAQSection() {
                     variants={itemVariants}
                     custom={index}
                   >
-                    <AccordionItem 
+                    <AccordionItem
                       value={item.id}
-                      className="border rounded-lg px-6 py-2 bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200"
+                      className="border rounded-lg px-6 py-2 glassmorphism-card border-primary/30"
                     >
                       <AccordionTrigger className="text-left hover:no-underline group">
-                        <div className="flex items-start gap-3 text-slate-800 group-hover:text-blue-600 transition-colors">
-                          <div className="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 group-hover:bg-blue-200 transition-colors">
-                            <span className="text-xs font-bold text-blue-600">
+                        <div className="flex items-start gap-3 text-foreground group-hover:text-primary transition-colors">
+                          <div className="w-6 h-6 glassmorphism rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 group-hover:glassmorphism transition-colors">
+                            <span className="text-xs font-bold text-primary">
                               {index + 1}
                             </span>
                           </div>
-                          <span className="font-semibold">
-                            {item.question}
-                          </span>
+                          <span className="font-semibold">{item.question}</span>
                         </div>
                       </AccordionTrigger>
                       <AccordionContent className="pt-4 pb-2">
                         <div className="pl-9">
-                          <p className="text-slate-700 leading-relaxed">
+                          <p className="text-foreground leading-relaxed">
                             {item.answer}
                           </p>
                         </div>
@@ -233,10 +264,12 @@ export function FAQSection() {
             whileInView="visible"
             viewport={{ once: true, amount: 0.3 }}
           >
-            {(searchQuery || selectedCategory !== 'all') && (
+            {(searchQuery || selectedCategory !== "all") && (
               <motion.div variants={itemVariants} className="mb-6">
-                <h3 className="text-2xl font-bold text-slate-800 text-center">
-                  {searchQuery ? 'Результаты поиска' : `${FAQ_CATEGORIES[selectedCategory as keyof typeof FAQ_CATEGORIES]}`}
+                <h3 className="text-2xl font-bold text-foreground text-center">
+                  {searchQuery
+                    ? "Результаты поиска"
+                    : `${FAQ_CATEGORIES[selectedCategory as keyof typeof FAQ_CATEGORIES]}`}
                 </h3>
               </motion.div>
             )}
@@ -245,34 +278,46 @@ export function FAQSection() {
               <Accordion type="single" collapsible className="space-y-3">
                 {filteredFAQs.map((item, index) => {
                   const isPopular = POPULAR_FAQ_IDS.includes(item.id);
-                  const CategoryIcon = item.category ? categoryIcons[item.category as keyof typeof categoryIcons] : HelpCircle;
-                  
+                  const CategoryIcon = item.category
+                    ? categoryIcons[item.category as keyof typeof categoryIcons]
+                    : HelpCircle;
+
                   return (
                     <motion.div
                       key={item.id}
                       variants={itemVariants}
                       custom={index}
                     >
-                      <AccordionItem 
+                      <AccordionItem
                         value={item.id}
                         className={`border rounded-lg px-6 py-2 transition-colors ${
-                          isPopular && !searchQuery && selectedCategory === 'all'
-                            ? 'bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200'
-                            : 'bg-white border-slate-200 hover:border-slate-300'
+                          isPopular &&
+                          !searchQuery &&
+                          selectedCategory === "all"
+                            ? "glassmorphism-card border-primary/30"
+                            : "glassmorphism-card border-border hover:border-primary/30"
                         }`}
                       >
                         <AccordionTrigger className="text-left hover:no-underline group">
-                          <div className="flex items-start gap-3 text-slate-800 group-hover:text-blue-600 transition-colors">
-                            <div className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 transition-colors ${
-                              isPopular && !searchQuery && selectedCategory === 'all'
-                                ? 'bg-blue-100 group-hover:bg-blue-200'
-                                : 'bg-slate-100 group-hover:bg-slate-200'
-                            }`}>
-                              <CategoryIcon className={`w-3.5 h-3.5 ${
-                                isPopular && !searchQuery && selectedCategory === 'all'
-                                  ? 'text-blue-600'
-                                  : 'text-slate-600'
-                              }`} />
+                          <div className="flex items-start gap-3 text-foreground group-hover:text-primary transition-colors">
+                            <div
+                              className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 transition-colors ${
+                                isPopular &&
+                                !searchQuery &&
+                                selectedCategory === "all"
+                                  ? "glassmorphism group-hover:glassmorphism"
+                                  : "glassmorphism group-hover:glassmorphism"
+                              }`}
+                            >
+                              <CategoryIcon
+                                className={`w-3.5 h-3.5 ${
+                                  isPopular &&
+                                  !searchQuery &&
+                                  selectedCategory === "all"
+                                    ? "text-primary"
+                                    : "text-muted-foreground"
+                                }`}
+                              />
                             </div>
                             <div className="flex-1">
                               <div className="font-semibold mb-1">
@@ -280,7 +325,11 @@ export function FAQSection() {
                               </div>
                               {item.category && (
                                 <Badge variant="outline" className="text-xs">
-                                  {FAQ_CATEGORIES[item.category as keyof typeof FAQ_CATEGORIES]}
+                                  {
+                                    FAQ_CATEGORIES[
+                                      item.category as keyof typeof FAQ_CATEGORIES
+                                    ]
+                                  }
                                 </Badge>
                               )}
                             </div>
@@ -288,7 +337,7 @@ export function FAQSection() {
                         </AccordionTrigger>
                         <AccordionContent className="pt-4 pb-2">
                           <div className="pl-9">
-                            <p className="text-slate-700 leading-relaxed whitespace-pre-line">
+                            <p className="text-foreground leading-relaxed whitespace-pre-line">
                               {item.answer}
                             </p>
                           </div>
@@ -299,25 +348,23 @@ export function FAQSection() {
                 })}
               </Accordion>
             ) : (
-              <motion.div
-                variants={itemVariants}
-                className="text-center py-12"
-              >
-                <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <motion.div variants={itemVariants} className="text-center py-12">
+                <div className="w-16 h-16 glassmorphism rounded-full flex items-center justify-center mx-auto mb-4">
                   <Search className="w-8 h-8 text-slate-400" />
                 </div>
-                <h3 className="text-xl font-semibold text-slate-700 mb-2">
+                <h3 className="text-xl font-semibold text-foreground mb-2">
                   Вопросы не найдены
                 </h3>
-                <p className="text-slate-500 mb-4">
-                  Попробуйте изменить поисковый запрос или выбрать другую категорию
+                <p className="text-muted-foreground mb-4">
+                  Попробуйте изменить поисковый запрос или выбрать другую
+                  категорию
                 </p>
                 <button
                   onClick={() => {
-                    setSearchQuery('');
-                    setSelectedCategory('all');
+                    setSearchQuery("");
+                    setSelectedCategory("all");
                   }}
-                  className="text-blue-600 hover:text-blue-700 font-medium"
+                  className="text-primary hover:text-primary/80 font-medium"
                 >
                   Показать все вопросы
                 </button>
@@ -334,21 +381,21 @@ export function FAQSection() {
           transition={{ delay: 0.5 }}
           className="text-center mt-16"
         >
-          <Card className="bg-gradient-to-r from-green-50 to-emerald-50 border-green-200 max-w-2xl mx-auto">
+          <Card className="glassmorphism-card gradient-accent border-primary/20 max-w-2xl mx-auto">
             <CardContent className="p-8">
-              <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
-                <Shield className="w-8 h-8 text-green-600" />
+              <div className="w-16 h-16 glassmorphism rounded-full flex items-center justify-center mx-auto mb-6">
+                <Shield className="w-8 h-8 text-primary" />
               </div>
-              <h3 className="text-2xl font-bold text-slate-800 mb-4">
+              <h3 className="text-2xl font-bold text-foreground mb-4">
                 Моя гарантия
               </h3>
-              <p className="text-lg text-slate-700 mb-6 leading-relaxed">
-                Если в течение первого часа поймёте, что метод вам не подходит — 
-                <span className="font-bold text-green-700"> верну деньги</span>. 
+              <p className="text-lg text-foreground mb-6 leading-relaxed">
+                Если в течение первого часа поймёте, что метод вам не подходит —
+                <span className="font-bold text-primary"> верну деньги</span>.
                 Без вопросов и объяснений.
               </p>
-              <div className="flex items-center justify-center gap-2 text-sm text-slate-600">
-                <CheckCircle2 className="w-4 h-4 text-green-600" />
+              <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
+                <CheckCircle2 className="w-4 h-4 text-primary" />
                 <span>За 15 лет такое случалось всего несколько раз</span>
               </div>
             </CardContent>

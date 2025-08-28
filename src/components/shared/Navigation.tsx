@@ -11,6 +11,7 @@ import {
   MessageCircle,
   Calendar
 } from 'lucide-react';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
@@ -116,6 +117,7 @@ export function Navigation() {
 
             {/* CTA Buttons */}
             <div className="hidden lg:flex items-center gap-3">
+              <ThemeToggle />
               <Button
                 variant="outline"
                 size="sm"

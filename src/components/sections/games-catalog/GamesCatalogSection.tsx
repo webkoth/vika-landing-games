@@ -90,8 +90,14 @@ export function GamesCatalogSection() {
   };
 
   return (
-    <section id="games" className="py-20 bg-white">
-      <div className="container mx-auto px-4">
+    <section id="games" className="py-20 relative overflow-hidden">
+      {/* Animated background elements */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute top-1/4 left-20 w-40 h-40 bg-accent/10 rounded-full opacity-50 blur-xl" />
+        <div className="absolute bottom-40 right-16 w-28 h-28 bg-primary/15 rounded-full opacity-40 blur-xl" />
+      </div>
+      
+      <div className="relative z-10 container mx-auto px-4">
         <motion.div
           variants={containerVariants}
           initial="hidden"
