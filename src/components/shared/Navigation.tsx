@@ -1,38 +1,34 @@
-'use client';
+"use client";
 
-import { useState, useEffect, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Button } from '@/components/ui/button';
-import { 
-  Menu, 
-  X, 
-  Heart, 
-  Phone, 
-  MessageCircle,
-  Calendar
-} from 'lucide-react';
-import { ThemeToggle } from '@/components/theme-toggle';
+import { useState, useEffect, useMemo } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Menu, X, Heart, Phone, MessageCircle, Calendar } from "lucide-react";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState('hero');
+  const [activeSection, setActiveSection] = useState("hero");
 
-  const menuItems = useMemo(() => [
-    { id: 'hero', label: 'Главная', href: '#hero' },
-    { id: 'games', label: 'Игры', href: '#games' },
-    { id: 'authority', label: 'Обо мне', href: '#authority' },
-    { id: 'testimonials', label: 'Отзывы', href: '#testimonials' },
-    { id: 'faq', label: 'Вопросы', href: '#faq' },
-    { id: 'cta', label: 'Контакты', href: '#cta' }
-  ], []);
+  const menuItems = useMemo(
+    () => [
+      { id: "hero", label: "Главная", href: "#hero" },
+      { id: "games", label: "Игры", href: "#games" },
+      { id: "authority", label: "Обо мне", href: "#authority" },
+      { id: "testimonials", label: "Отзывы", href: "#testimonials" },
+      { id: "faq", label: "Вопросы", href: "#faq" },
+      { id: "cta", label: "Контакты", href: "#cta" },
+    ],
+    [],
+  );
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
 
       // Update active section based on scroll position
-      const sections = menuItems.map(item => item.id);
+      const sections = menuItems.map((item) => item.id);
       const scrollPosition = window.scrollY + 100;
 
       for (let i = sections.length - 1; i >= 0; i--) {
@@ -44,16 +40,16 @@ export function Navigation() {
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
     handleScroll(); // Initial check
 
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, [menuItems]);
 
   const scrollToSection = (href: string) => {
     const element = document.querySelector(href);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      element.scrollIntoView({ behavior: "smooth" });
     }
     setIsOpen(false);
   };
@@ -65,9 +61,9 @@ export function Navigation() {
         animate={{ y: 0 }}
         transition={{ duration: 0.5 }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled 
-            ? 'bg-white/95 backdrop-blur-md shadow-lg border-b border-slate-200' 
-            : 'bg-transparent'
+          isScrolled
+            ? "bg-white/95 backdrop-blur-md shadow-lg border-b border-slate-200"
+            : "bg-transparent"
         }`}
       >
         <nav className="container mx-auto px-4">
@@ -81,14 +77,20 @@ export function Navigation() {
                 <Heart className="w-5 h-5 text-primary-foreground" />
               </div>
               <div className="hidden sm:block">
-                <h1 className={`font-bold text-lg transition-colors ${
-                  isScrolled ? 'text-foreground' : 'text-primary-foreground'
-                }`}>
+                <h1
+                  className={`font-bold text-lg transition-colors ${
+                    isScrolled ? "text-foreground" : "text-primary-foreground"
+                  }`}
+                >
                   Виктория
                 </h1>
-                <p className={`text-xs transition-colors ${
-                  isScrolled ? 'text-muted-foreground' : 'text-primary-foreground/70'
-                }`}>
+                <p
+                  className={`text-xs transition-colors ${
+                    isScrolled
+                      ? "text-muted-foreground"
+                      : "text-primary-foreground/70"
+                  }`}
+                >
                   Трансформационные игры
                 </p>
               </div>
@@ -103,11 +105,11 @@ export function Navigation() {
                   className={`px-4 py-2 rounded-lg font-medium transition-all duration-200 ${
                     activeSection === item.id
                       ? isScrolled
-                        ? 'bg-primary text-primary-foreground'
-                        : 'bg-white/20 text-primary-foreground'
+                        ? "bg-primary text-primary-foreground"
+                        : "bg-white/20 text-primary-foreground"
                       : isScrolled
-                        ? 'text-muted-foreground hover:text-primary hover:bg-muted'
-                        : 'text-primary-foreground/80 hover:text-primary-foreground hover:bg-white/10'
+                        ? "text-muted-foreground hover:text-primary hover:bg-muted"
+                        : "text-primary-foreground/80 hover:text-primary-foreground hover:bg-white/10"
                   }`}
                 >
                   {item.label}
@@ -121,11 +123,11 @@ export function Navigation() {
               <Button
                 variant="outline"
                 size="sm"
-                onClick={() => scrollToSection('#cta')}
+                onClick={() => scrollToSection("#cta")}
                 className={`border-2 transition-colors ${
                   isScrolled
-                    ? 'border-primary text-primary hover:bg-muted'
-                    : 'border-white text-primary-foreground hover:bg-white/10'
+                    ? "border-primary text-primary hover:bg-muted"
+                    : "border-white text-primary-foreground hover:bg-white/10"
                 }`}
               >
                 <MessageCircle className="w-4 h-4 mr-2" />
@@ -133,7 +135,7 @@ export function Navigation() {
               </Button>
               <Button
                 size="sm"
-                onClick={() => scrollToSection('#cta')}
+                onClick={() => scrollToSection("#cta")}
                 className="bg-primary hover:shadow-xl text-primary-foreground"
               >
                 <Calendar className="w-4 h-4 mr-2" />
@@ -144,13 +146,18 @@ export function Navigation() {
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className={`lg:hidden w-10 h-10 rounded-lg flex items-center justify-center transition-colors ${
+              className={`lg:hidden w-12 h-12 rounded-lg flex items-center justify-center transition-colors touch-manipulation ${
                 isScrolled
-                  ? 'text-muted-foreground hover:bg-muted'
-                  : 'text-primary-foreground hover:bg-white/10'
+                  ? "text-muted-foreground hover:bg-muted"
+                  : "text-primary-foreground hover:bg-white/10"
               }`}
+              aria-label="Toggle menu"
             >
-              {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {isOpen ? (
+                <X className="w-6 h-6" />
+              ) : (
+                <Menu className="w-6 h-6" />
+              )}
             </button>
           </div>
         </nav>
@@ -171,11 +178,11 @@ export function Navigation() {
 
             {/* Menu Panel */}
             <motion.div
-              initial={{ x: '100%' }}
+              initial={{ x: "100%" }}
               animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ type: 'tween', duration: 0.3 }}
-              className="fixed top-0 right-0 h-full w-80 bg-white z-50 shadow-2xl lg:hidden"
+              exit={{ x: "100%" }}
+              transition={{ type: "tween", duration: 0.3 }}
+              className="fixed top-0 right-0 h-full w-full sm:w-80 bg-white z-50 shadow-2xl lg:hidden"
             >
               <div className="p-6">
                 {/* Header */}
@@ -186,14 +193,17 @@ export function Navigation() {
                     </div>
                     <div>
                       <h2 className="font-bold text-foreground">Виктория</h2>
-                      <p className="text-sm text-muted-foreground">Трансформационные игры</p>
+                      <p className="text-sm text-muted-foreground">
+                        Трансформационные игры
+                      </p>
                     </div>
                   </div>
                   <button
                     onClick={() => setIsOpen(false)}
-                    className="w-8 h-8 rounded-lg flex items-center justify-center text-muted-foreground hover:bg-muted"
+                    className="w-10 h-10 rounded-lg flex items-center justify-center text-muted-foreground hover:bg-muted touch-manipulation"
+                    aria-label="Close menu"
                   >
-                    <X className="w-5 h-5" />
+                    <X className="w-6 h-6" />
                   </button>
                 </div>
 
@@ -206,10 +216,10 @@ export function Navigation() {
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: index * 0.1 }}
                       onClick={() => scrollToSection(item.href)}
-                      className={`w-full text-left px-4 py-3 rounded-lg font-medium transition-colors ${
+                      className={`w-full text-left px-4 py-4 rounded-lg font-medium transition-colors touch-manipulation min-h-[48px] flex items-center ${
                         activeSection === item.id
-                          ? 'bg-primary text-primary-foreground'
-                          : 'text-foreground hover:bg-muted'
+                          ? "bg-primary text-primary-foreground"
+                          : "text-foreground hover:bg-muted"
                       }`}
                     >
                       {item.label}
@@ -222,16 +232,16 @@ export function Navigation() {
                   <Button
                     variant="outline"
                     size="lg"
-                    onClick={() => scrollToSection('#cta')}
-                    className="w-full border-primary text-primary hover:bg-muted"
+                    onClick={() => scrollToSection("#cta")}
+                    className="w-full border-primary text-primary hover:bg-muted min-h-[48px] touch-manipulation"
                   >
                     <MessageCircle className="w-4 h-4 mr-2" />
                     Бесплатная консультация
                   </Button>
                   <Button
                     size="lg"
-                    onClick={() => scrollToSection('#cta')}
-                    className="w-full bg-primary hover:shadow-xl text-primary-foreground"
+                    onClick={() => scrollToSection("#cta")}
+                    className="w-full bg-primary hover:shadow-xl text-primary-foreground min-h-[48px] touch-manipulation"
                   >
                     <Calendar className="w-4 h-4 mr-2" />
                     Записаться на игру

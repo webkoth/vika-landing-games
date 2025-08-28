@@ -4,10 +4,5 @@
   "devCommand": "npm run dev",
   "installCommand": "npm install",
   "framework": "nextjs",
-  "regions": ["fra1"],
-  "functions": {
-    "app/**": {
-      "runtime": "nodejs20.x"
-    }
-  }
+  "regions": ["fra1"]
 }

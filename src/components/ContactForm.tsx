@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import * as z from 'zod';
-import { Button } from '@/components/ui/button';
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
+import { Button } from "@/components/ui/button";
 import {
   Form,
   FormControl,
@@ -12,16 +12,16 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from '@/components/ui/form';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
+} from "@/components/ui/select";
 import {
   Dialog,
   DialogContent,
@@ -29,21 +29,30 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from '@/components/ui/dialog';
-import { CheckCircle, Send } from 'lucide-react';
+} from "@/components/ui/dialog";
+import { CheckCircle, Send } from "lucide-react";
 
 const formSchema = z.object({
   name: z.string().min(2, {
-    message: 'Имя должно содержать минимум 2 символа',
+    message: "Имя должно содержать минимум 2 символа",
   }),
-  phone: z.string().regex(/^(\+7|8)?[\s\-]?\(?[0-9]{3}\)?[\s\-]?[0-9]{3}[\s\-]?[0-9]{2}[\s\-]?[0-9]{2}$/, {
-    message: 'Введите корректный номер телефона',
-  }),
-  email: z.string().email({
-    message: 'Введите корректный email',
-  }).optional().or(z.literal('')),
+  phone: z
+    .string()
+    .regex(
+      /^(\+7|8)?[\s\-]?\(?[0-9]{3}\)?[\s\-]?[0-9]{3}[\s\-]?[0-9]{2}[\s\-]?[0-9]{2}$/,
+      {
+        message: "Введите корректный номер телефона",
+      },
+    ),
+  email: z
+    .string()
+    .email({
+      message: "Введите корректный email",
+    })
+    .optional()
+    .or(z.literal("")),
   game: z.string().min(1, {
-    message: 'Выберите игру',
+    message: "Выберите игру",
   }),
   message: z.string().optional(),
 });
@@ -56,10 +65,10 @@ interface ContactFormProps {
   selectedGame?: string;
 }
 
-export function ContactForm({ 
-  buttonText = 'Записаться на игру', 
-  buttonClassName = '',
-  selectedGame = ''
+export function ContactForm({
+  buttonText = "Записаться на игру",
+  buttonClassName = "",
+  selectedGame = "",
 }: ContactFormProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -68,25 +77,25 @@ export function ContactForm({
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      name: '',
-      phone: '',
-      email: '',
+      name: "",
+      phone: "",
+      email: "",
       game: selectedGame,
-      message: '',
+      message: "",
     },
   });
 
   async function onSubmit(values: FormData) {
     setIsSubmitting(true);
-    
+
     // Симуляция отправки формы
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    
-    console.log('Form submitted:', values);
-    
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+
+    console.log("Form submitted:", values);
+
     setIsSubmitting(false);
     setIsSuccess(true);
-    
+
     // Закрыть диалог через 3 секунды после успешной отправки
     setTimeout(() => {
       setIsOpen(false);
@@ -98,9 +107,7 @@ export function ContactForm({
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
-        <Button className={buttonClassName}>
-          {buttonText}
-        </Button>
+        <Button className={buttonClassName}>{buttonText}</Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[425px]">
         {isSuccess ? (
@@ -116,11 +123,15 @@ export function ContactForm({
             <DialogHeader>
               <DialogTitle>Запись на трансформационную игру</DialogTitle>
               <DialogDescription>
-                Заполните форму, и мы свяжемся с вами для выбора удобного времени
+                Заполните форму, и мы свяжемся с вами для выбора удобного
+                времени
               </DialogDescription>
             </DialogHeader>
             <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+              <form
+                onSubmit={form.handleSubmit(onSubmit)}
+                className="space-y-4"
+              >
                 <FormField
                   control={form.control}
                   name="name"
@@ -134,7 +145,7 @@ export function ContactForm({
                     </FormItem>
                   )}
                 />
-                
+
                 <FormField
                   control={form.control}
                   name="phone"
@@ -148,7 +159,7 @@ export function ContactForm({
                     </FormItem>
                   )}
                 />
-                
+
                 <FormField
                   control={form.control}
                   name="email"
@@ -162,14 +173,17 @@ export function ContactForm({
                     </FormItem>
                   )}
                 />
-                
+
                 <FormField
                   control={form.control}
                   name="game"
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>Выберите игру *</FormLabel>
-                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <Select
+                        onValueChange={field.onChange}
+                        defaultValue={field.value}
+                      >
                         <FormControl>
                           <SelectTrigger>
                             <SelectValue placeholder="Выберите игру" />
@@ -177,21 +191,35 @@ export function ContactForm({
                         </FormControl>
                         <SelectContent>
                           <SelectItem value="lila">Лила Чакра</SelectItem>
-                          <SelectItem value="man-woman">Мужчина и Женщина</SelectItem>
-                          <SelectItem value="money-flow">Денежный поток</SelectItem>
-                          <SelectItem value="destiny">Предназначение</SelectItem>
-                          <SelectItem value="metaphoric">Метафорические карты</SelectItem>
-                          <SelectItem value="inner-child">Внутренний ребенок</SelectItem>
-                          <SelectItem value="resource">Ресурсное состояние</SelectItem>
+                          <SelectItem value="man-woman">
+                            Мужчина и Женщина
+                          </SelectItem>
+                          <SelectItem value="money-flow">
+                            Денежный поток
+                          </SelectItem>
+                          <SelectItem value="destiny">
+                            Предназначение
+                          </SelectItem>
+                          <SelectItem value="metaphoric">
+                            Метафорические карты
+                          </SelectItem>
+                          <SelectItem value="inner-child">
+                            Внутренний ребенок
+                          </SelectItem>
+                          <SelectItem value="resource">
+                            Ресурсное состояние
+                          </SelectItem>
                           <SelectItem value="antistress">Антистресс</SelectItem>
-                          <SelectItem value="consultation">Консультация по выбору</SelectItem>
+                          <SelectItem value="consultation">
+                            Консультация по выбору
+                          </SelectItem>
                         </SelectContent>
                       </Select>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
-                
+
                 <FormField
                   control={form.control}
                   name="message"
@@ -199,7 +227,7 @@ export function ContactForm({
                     <FormItem>
                       <FormLabel>Сообщение</FormLabel>
                       <FormControl>
-                        <Textarea 
+                        <Textarea
                           placeholder="Расскажите о вашем запросе (необязательно)"
                           className="resize-none"
                           {...field}
@@ -209,14 +237,14 @@ export function ContactForm({
                     </FormItem>
                   )}
                 />
-                
-                <Button 
-                  type="submit" 
-                  className="w-full" 
+
+                <Button
+                  type="submit"
+                  className="w-full"
                   disabled={isSubmitting}
                 >
                   {isSubmitting ? (
-                    'Отправка...'
+                    "Отправка..."
                   ) : (
                     <>
                       <Send className="mr-2 h-4 w-4" />

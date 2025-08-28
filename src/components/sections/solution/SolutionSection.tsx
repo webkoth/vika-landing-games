@@ -1,55 +1,73 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Card, CardContent } from '@/components/ui/card';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Badge } from '@/components/ui/badge';
-import { Shield, Eye, Zap, Heart, Star, Clock } from 'lucide-react';
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { Card, CardContent } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Badge } from "@/components/ui/badge";
+import { Shield, Eye, Zap, Heart, Star, Clock } from "lucide-react";
 
 export function SolutionSection() {
-  const [activeTab, setActiveTab] = useState('story');
+  const [activeTab, setActiveTab] = useState("story");
 
   const benefits = [
     {
-      id: 'bypass-resistance',
+      id: "bypass-resistance",
       icon: Shield,
-      title: 'Обходим сопротивление',
-      description: 'психика не защищается от игры',
-      details: 'Когда мы играем, наш разум расслабляется и перестает выстраивать защитные барьеры. Игровой формат воспринимается как безопасное пространство, где можно экспериментировать и открываться новому без страха осуждения.',
-      examples: ['Нет страха "как меня поймут"', 'Отсутствует сопротивление изменениям', 'Легче говорить о болезненных темах']
+      title: "Обходим сопротивление",
+      description: "психика не защищается от игры",
+      details:
+        "Когда мы играем, наш разум расслабляется и перестает выстраивать защитные барьеры. Игровой формат воспринимается как безопасное пространство, где можно экспериментировать и открываться новому без страха осуждения.",
+      examples: [
+        'Нет страха "как меня поймут"',
+        "Отсутствует сопротивление изменениям",
+        "Легче говорить о болезненных темах",
+      ],
     },
     {
-      id: 'see-system',
-      icon: Eye, 
-      title: 'Видим систему целиком',
-      description: 'карты и фигуры показывают скрытые связи',
-      details: 'Жизнь — это сложная система взаимосвязей. Игровые инструменты позволяют увидеть эту систему со стороны, как карту местности. Становятся видны причинно-следственные связи, которые раньше были скрыты.',
-      examples: ['Связь детских травм с текущими проблемами', 'Влияние семейных паттернов на отношения', 'Корни финансовых блоков']
+      id: "see-system",
+      icon: Eye,
+      title: "Видим систему целиком",
+      description: "карты и фигуры показывают скрытые связи",
+      details:
+        "Жизнь — это сложная система взаимосвязей. Игровые инструменты позволяют увидеть эту систему со стороны, как карту местности. Становятся видны причинно-следственные связи, которые раньше были скрыты.",
+      examples: [
+        "Связь детских травм с текущими проблемами",
+        "Влияние семейных паттернов на отношения",
+        "Корни финансовых блоков",
+      ],
     },
     {
-      id: 'fast-result',
+      id: "fast-result",
       icon: Zap,
-      title: 'Результат за одну сессию',
-      description: '2-8 часов вместо месяцев терапии',
-      details: 'Интенсивная работа в игровом формате позволяет за одну встречу пройти путь, на который в классической терапии уходят месяцы. Концентрированное погружение дает мощный трансформационный импульс.',
-      examples: ['Ключевые инсайты уже в первый час', 'Конкретный план действий в конце сессии', 'Ощутимые изменения сразу после игры']
-    }
+      title: "Результат за одну сессию",
+      description: "2-8 часов вместо месяцев терапии",
+      details:
+        "Интенсивная работа в игровом формате позволяет за одну встречу пройти путь, на который в классической терапии уходят месяцы. Концентрированное погружение дает мощный трансформационный импульс.",
+      examples: [
+        "Ключевые инсайты уже в первый час",
+        "Конкретный план действий в конце сессии",
+        "Ощутимые изменения сразу после игры",
+      ],
+    },
   ];
 
   const storyPoints = [
     {
-      title: 'От классической психологии',
-      description: 'Долгие годы работала в традиционном формате — беседы, анализ, медленные изменения.'
+      title: "От классической психологии",
+      description:
+        "Долгие годы работала в традиционном формате — беседы, анализ, медленные изменения.",
     },
     {
-      title: 'К играм-трансформациям', 
-      description: 'Открыла для себя силу игровых методик — и поразилась скорости и глубине результатов.'
+      title: "К играм-трансформациям",
+      description:
+        "Открыла для себя силу игровых методик — и поразилась скорости и глубине результатов.",
     },
     {
-      title: 'Интеграция 8 методик',
-      description: 'Соединила лучшее из разных подходов в единую игровую систему.'
-    }
+      title: "Интеграция 8 методик",
+      description:
+        "Соединила лучшее из разных подходов в единую игровую систему.",
+    },
   ];
 
   const containerVariants = {
@@ -58,9 +76,9 @@ export function SolutionSection() {
       opacity: 1,
       transition: {
         duration: 0.5,
-        staggerChildren: 0.1
-      }
-    }
+        staggerChildren: 0.1,
+      },
+    },
   };
 
   const itemVariants = {
@@ -68,8 +86,8 @@ export function SolutionSection() {
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.5 }
-    }
+      transition: { duration: 0.5 },
+    },
   };
 
   return (
@@ -79,7 +97,7 @@ export function SolutionSection() {
         <div className="absolute top-40 right-20 w-32 h-32 bg-primary/10 rounded-full opacity-40 blur-xl" />
         <div className="absolute bottom-20 left-10 w-24 h-24 bg-accent/20 rounded-full opacity-30 blur-xl" />
       </div>
-      
+
       <div className="relative z-10 container mx-auto px-4">
         <motion.div
           variants={containerVariants}
@@ -89,26 +107,32 @@ export function SolutionSection() {
           className="text-center mb-12"
         >
           <motion.div variants={itemVariants} className="mb-6">
-            <Badge variant="outline" className="glassmorphism border-primary/30 px-4 py-2">
+            <Badge
+              variant="outline"
+              className="glassmorphism border-primary/30 px-4 py-2"
+            >
               <Heart className="w-4 h-4 mr-2" />
               Решение найдено
             </Badge>
           </motion.div>
 
-          <motion.h2 
+          <motion.h2
             variants={itemVariants}
             className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6"
           >
             Психологические игры:
             <br />
-            <span className="text-gradient">когда терапия не похожа на терапию</span>
+            <span className="text-gradient">
+              когда терапия не похожа на терапию
+            </span>
           </motion.h2>
 
-          <motion.p 
+          <motion.p
             variants={itemVariants}
             className="text-xl text-muted-foreground max-w-3xl mx-auto"
           >
-            История о том, как я нашла способ помогать людям быстрее, глубже и безопаснее
+            История о том, как я нашла способ помогать людям быстрее, глубже и
+            безопаснее
           </motion.p>
         </motion.div>
 
@@ -119,21 +143,24 @@ export function SolutionSection() {
           viewport={{ once: true, amount: 0.2 }}
           className="max-w-6xl mx-auto"
         >
-          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+          <Tabs
+            value={activeTab}
+            onValueChange={setActiveTab}
+            className="w-full"
+          >
             <TabsList className="grid w-full grid-cols-2 h-auto p-1 glassmorphism shadow-lg">
-              <TabsTrigger 
-                value="story" 
+              <TabsTrigger
+                value="story"
                 className="text-base font-semibold py-4 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
               >
                 <Star className="w-5 h-5 mr-2" />
                 Моя история
               </TabsTrigger>
-              <TabsTrigger 
-                value="benefits" 
+              <TabsTrigger
+                value="benefits"
                 className="text-base font-semibold py-4 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
               >
-                <Zap className="w-5 h-5 mr-2" />
-                3 преимущества метода
+                <Zap className="w-5 h-5 mr-2" />3 преимущества метода
               </TabsTrigger>
             </TabsList>
 
@@ -157,7 +184,9 @@ export function SolutionSection() {
                       </div>
                       <div>
                         <h4 className="font-semibold mb-2">{point.title}</h4>
-                        <p className="text-muted-foreground">{point.description}</p>
+                        <p className="text-muted-foreground">
+                          {point.description}
+                        </p>
                       </div>
                     </motion.div>
                   ))}
@@ -181,13 +210,16 @@ export function SolutionSection() {
                         Виктория, ваш проводник в мир изменений
                       </h3>
                     </div>
-                    
+
                     <blockquote className="text-foreground italic leading-relaxed mb-6">
-                      &quot;Помню свою первую игру-расстановку. Клиент годами ходил к терапевтам, 
-                      а за 4 часа мы вскрыли корень его семейного конфликта. Он плакал от облегчения: 
-                      &apos;Наконец-то я понял, что происходило!&apos; 
-                      <br /><br />
-                      Тогда я поняла — игры не развлечение, а мощный инструмент трансформации.&quot;
+                      &quot;Помню свою первую игру-расстановку. Клиент годами
+                      ходил к терапевтам, а за 4 часа мы вскрыли корень его
+                      семейного конфликта. Он плакал от облегчения:
+                      &apos;Наконец-то я понял, что происходило!&apos;
+                      <br />
+                      <br />
+                      Тогда я поняла — игры не развлечение, а мощный инструмент
+                      трансформации.&quot;
                     </blockquote>
 
                     <div className="flex items-center gap-4 text-sm text-muted-foreground">
@@ -214,7 +246,7 @@ export function SolutionSection() {
               >
                 {benefits.map((benefit, index) => {
                   const IconComponent = benefit.icon;
-                  
+
                   return (
                     <motion.div
                       key={benefit.id}
@@ -225,7 +257,9 @@ export function SolutionSection() {
                       <Card className="h-full glassmorphism-card hover:shadow-2xl transition-all duration-300">
                         <CardContent className="p-6">
                           <div className="mb-4">
-                            <div className={`w-12 h-12 rounded-lg glassmorphism flex items-center justify-center mb-4`}>
+                            <div
+                              className={`w-12 h-12 rounded-lg glassmorphism flex items-center justify-center mb-4`}
+                            >
                               <IconComponent className="w-6 h-6 text-primary" />
                             </div>
                             <h3 className="text-lg font-bold mb-2">
@@ -235,7 +269,7 @@ export function SolutionSection() {
                               {benefit.description}
                             </p>
                           </div>
-                          
+
                           <p className="text-muted-foreground text-sm mb-4 leading-relaxed">
                             {benefit.details}
                           </p>
@@ -245,7 +279,10 @@ export function SolutionSection() {
                               Например:
                             </p>
                             {benefit.examples.map((example, idx) => (
-                              <div key={idx} className="flex items-start gap-2 text-sm text-muted-foreground">
+                              <div
+                                key={idx}
+                                className="flex items-start gap-2 text-sm text-muted-foreground"
+                              >
                                 <div className="w-1.5 h-1.5 bg-primary rounded-full mt-2 flex-shrink-0" />
                                 <span>{example}</span>
                               </div>

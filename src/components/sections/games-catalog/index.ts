@@ -1,1 +1,1 @@
-export { GamesCatalogSection } from './GamesCatalogSection';
+export { GamesCatalogSection } from "./GamesCatalogSection";

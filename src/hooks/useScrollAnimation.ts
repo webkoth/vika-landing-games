@@ -1,9 +1,9 @@
-import { useInView } from 'framer-motion';
-import { useRef } from 'react';
+import { useInView } from "framer-motion";
+import { useRef } from "react";
 
 export function useScrollAnimation(options?: {
   once?: boolean;
-  amount?: number | 'some' | 'all';
+  amount?: number | "some" | "all";
   margin?: string;
 }) {
   const ref = useRef(null);
@@ -11,7 +11,7 @@ export function useScrollAnimation(options?: {
     once: options?.once ?? true,
     amount: options?.amount ?? 0.3,
     // @ts-expect-error - Framer Motion types issue with margin
-    margin: options?.margin ?? '0px 0px -100px 0px'
+    margin: options?.margin ?? "0px 0px -100px 0px",
   });
 
   return { ref, isInView };
@@ -26,9 +26,9 @@ export function useStaggeredAnimation(itemCount: number, delay: number = 0.1) {
       transition: {
         delay: i * delay,
         duration: 0.5,
-        ease: 'easeOut' as const
-      }
-    })
+        ease: "easeOut" as const,
+      },
+    }),
   };
 
   return variants;

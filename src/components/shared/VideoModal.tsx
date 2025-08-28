@@ -1,17 +1,17 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { useState } from "react";
+import { motion } from "framer-motion";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Play, Star, Clock } from 'lucide-react';
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Play, Star, Clock } from "lucide-react";
 
 interface VideoModalProps {
   title: string;
@@ -32,7 +32,7 @@ export function VideoModal({
   result,
   gameType,
   duration,
-  trigger
+  trigger,
 }: VideoModalProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -52,7 +52,8 @@ export function VideoModal({
         <div className="absolute bottom-4 left-4 text-primary-foreground">
           <p className="text-sm opacity-80">Видеоотзыв</p>
           <p className="font-semibold">
-            {name}{age && `, ${age} лет`}
+            {name}
+            {age && `, ${age} лет`}
           </p>
         </div>
         <div className="absolute top-4 right-4">
@@ -66,9 +67,7 @@ export function VideoModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogTrigger asChild>
-        {trigger || defaultTrigger}
-      </DialogTrigger>
+      <DialogTrigger asChild>{trigger || defaultTrigger}</DialogTrigger>
       <DialogContent className="max-w-4xl w-full max-h-[90vh] overflow-y-auto p-0">
         <div className="relative">
           {/* Video Player */}
@@ -92,8 +91,12 @@ export function VideoModal({
                   <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center mx-auto mb-4">
                     <Play className="w-8 h-8" />
                   </div>
-                  <p className="text-lg font-semibold mb-2">Видеоотзыв воспроизводится</p>
-                  <p className="text-muted-foreground">{name}: &quot;{result}&quot;</p>
+                  <p className="text-lg font-semibold mb-2">
+                    Видеоотзыв воспроизводится
+                  </p>
+                  <p className="text-muted-foreground">
+                    {name}: &quot;{result}&quot;
+                  </p>
                   <Button
                     variant="outline"
                     size="sm"
@@ -114,7 +117,10 @@ export function VideoModal({
                 {result}
               </DialogTitle>
               <div className="flex items-center gap-4 text-sm text-muted-foreground mb-4">
-                <span>{name}{age && `, ${age} лет`}</span>
+                <span>
+                  {name}
+                  {age && `, ${age} лет`}
+                </span>
                 <Badge variant="outline">{gameType}</Badge>
                 {duration && (
                   <div className="flex items-center gap-1">
@@ -127,29 +133,38 @@ export function VideoModal({
 
             <div className="space-y-4">
               <div>
-                <h4 className="font-semibold text-foreground mb-2">Исходная проблема:</h4>
+                <h4 className="font-semibold text-foreground mb-2">
+                  Исходная проблема:
+                </h4>
                 <p className="text-foreground leading-relaxed">{problem}</p>
               </div>
 
               <div>
-                <h4 className="font-semibold text-foreground mb-2">Результат:</h4>
+                <h4 className="font-semibold text-foreground mb-2">
+                  Результат:
+                </h4>
                 <p className="text-foreground leading-relaxed">{result}</p>
               </div>
 
               <div className="flex items-center justify-between pt-4 border-t border-slate-200">
                 <div className="flex items-center gap-1">
                   {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                    <Star
+                      key={i}
+                      className="w-4 h-4 fill-yellow-400 text-yellow-400"
+                    />
                   ))}
-                  <span className="text-sm text-muted-foreground ml-2">5.0</span>
+                  <span className="text-sm text-muted-foreground ml-2">
+                    5.0
+                  </span>
                 </div>
                 <Button
                   onClick={() => {
                     setIsOpen(false);
                     // Scroll to CTA section
-                    const element = document.querySelector('#cta');
+                    const element = document.querySelector("#cta");
                     if (element) {
-                      element.scrollIntoView({ behavior: 'smooth' });
+                      element.scrollIntoView({ behavior: "smooth" });
                     }
                   }}
                   className="bg-primary hover:shadow-xl"
@@ -167,7 +182,7 @@ export function VideoModal({
 
 // Usage example component
 export function VideoTestimonialCard({
-  testimonial
+  testimonial,
 }: {
   testimonial: {
     id: string;
@@ -178,7 +193,7 @@ export function VideoTestimonialCard({
     gameType: string;
     duration?: string;
     videoUrl?: string;
-  }
+  };
 }) {
   return (
     <VideoModal

@@ -1,1 +1,1 @@
-export { AuthoritySection } from './AuthoritySection';
+export { AuthoritySection } from "./AuthoritySection";

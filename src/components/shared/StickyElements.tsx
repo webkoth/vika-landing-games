@@ -1,16 +1,16 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Button } from '@/components/ui/button';
-import { 
-  Calendar, 
-  MessageCircle, 
-  Phone, 
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import {
+  Calendar,
+  MessageCircle,
+  Phone,
   X,
   ArrowUp,
-  Sparkles
-} from 'lucide-react';
+  Sparkles,
+} from "lucide-react";
 
 export function StickyElements() {
   const [isVisible, setIsVisible] = useState(false);
@@ -21,29 +21,29 @@ export function StickyElements() {
     const handleScroll = () => {
       const scrollPosition = window.scrollY;
       const windowHeight = window.innerHeight;
-      
+
       // Show sticky CTA after scrolling past hero section
       setIsVisible(scrollPosition > windowHeight * 0.8);
-      
+
       // Show scroll to top after scrolling 500px
       setShowScrollTop(scrollPosition > 500);
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
     handleScroll(); // Initial check
 
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const scrollToSection = (href: string) => {
     const element = document.querySelector(href);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      element.scrollIntoView({ behavior: "smooth" });
     }
   };
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
@@ -57,7 +57,7 @@ export function StickyElements() {
             exit={{ y: 100, opacity: 0 }}
             transition={{ duration: 0.3 }}
             className={`fixed bottom-0 left-0 right-0 z-40 transition-all duration-300 ${
-              isCtaMinimized ? 'translate-y-12' : 'translate-y-0'
+              isCtaMinimized ? "translate-y-12" : "translate-y-0"
             }`}
           >
             <div className="bg-gradient-to-r from-blue-600 to-indigo-600 border-t-2 border-white/20 backdrop-blur-sm shadow-2xl">
@@ -89,7 +89,7 @@ export function StickyElements() {
                       <Button
                         variant="outline"
                         size="sm"
-                        onClick={() => scrollToSection('#cta')}
+                        onClick={() => scrollToSection("#cta")}
                         className="border-white text-white hover:bg-primary-foreground/10 hidden sm:flex"
                       >
                         <MessageCircle className="w-4 h-4 mr-2" />
@@ -97,7 +97,7 @@ export function StickyElements() {
                       </Button>
                       <Button
                         size="sm"
-                        onClick={() => scrollToSection('#cta')}
+                        onClick={() => scrollToSection("#cta")}
                         className="bg-primary-foreground text-primary hover:bg-muted"
                       >
                         <Calendar className="w-4 h-4 mr-2" />
@@ -120,7 +120,9 @@ export function StickyElements() {
                     className="w-full flex items-center justify-center gap-2 text-white hover:bg-primary-foreground/10 rounded-lg py-1 transition-colors"
                   >
                     <Sparkles className="w-4 h-4" />
-                    <span className="text-sm font-medium">Записаться на игру</span>
+                    <span className="text-sm font-medium">
+                      Записаться на игру
+                    </span>
                   </button>
                 </div>
               )}

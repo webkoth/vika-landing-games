@@ -1,47 +1,61 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { 
-  Play, 
-  Quote, 
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Play,
+  Quote,
   Star,
-  ChevronLeft, 
+  ChevronLeft,
   ChevronRight,
   ArrowRight,
   Heart,
   Sparkles,
-  TrendingUp
-} from 'lucide-react';
-import { TESTIMONIALS, TRANSFORMATION_CASES } from '@/lib/constants/testimonials';
+  TrendingUp,
+} from "lucide-react";
+import {
+  TESTIMONIALS,
+  TRANSFORMATION_CASES,
+} from "@/lib/constants/testimonials";
 
 export function TestimonialsSection() {
   const [currentTestimonial, setCurrentTestimonial] = useState(0);
   const [currentCase, setCurrentCase] = useState(0);
-  const [activeTab, setActiveTab] = useState<'video' | 'text' | 'cases'>('video');
+  const [activeTab, setActiveTab] = useState<"video" | "text" | "cases">(
+    "video",
+  );
 
-  const videoTestimonials = TESTIMONIALS.filter(t => t.type === 'video');
-  const textTestimonials = TESTIMONIALS.filter(t => t.type === 'text');
+  const videoTestimonials = TESTIMONIALS.filter((t) => t.type === "video");
+  const textTestimonials = TESTIMONIALS.filter((t) => t.type === "text");
 
   const nextTestimonial = () => {
-    const maxIndex = activeTab === 'video' ? videoTestimonials.length - 1 : textTestimonials.length - 1;
-    setCurrentTestimonial(prev => prev >= maxIndex ? 0 : prev + 1);
+    const maxIndex =
+      activeTab === "video"
+        ? videoTestimonials.length - 1
+        : textTestimonials.length - 1;
+    setCurrentTestimonial((prev) => (prev >= maxIndex ? 0 : prev + 1));
   };
 
   const prevTestimonial = () => {
-    const maxIndex = activeTab === 'video' ? videoTestimonials.length - 1 : textTestimonials.length - 1;
-    setCurrentTestimonial(prev => prev <= 0 ? maxIndex : prev - 1);
+    const maxIndex =
+      activeTab === "video"
+        ? videoTestimonials.length - 1
+        : textTestimonials.length - 1;
+    setCurrentTestimonial((prev) => (prev <= 0 ? maxIndex : prev - 1));
   };
 
   const nextCase = () => {
-    setCurrentCase(prev => (prev + 1) % TRANSFORMATION_CASES.length);
+    setCurrentCase((prev) => (prev + 1) % TRANSFORMATION_CASES.length);
   };
 
   const prevCase = () => {
-    setCurrentCase(prev => (prev - 1 + TRANSFORMATION_CASES.length) % TRANSFORMATION_CASES.length);
+    setCurrentCase(
+      (prev) =>
+        (prev - 1 + TRANSFORMATION_CASES.length) % TRANSFORMATION_CASES.length,
+    );
   };
 
   const containerVariants = {
@@ -50,9 +64,9 @@ export function TestimonialsSection() {
       opacity: 1,
       transition: {
         duration: 0.5,
-        staggerChildren: 0.1
-      }
-    }
+        staggerChildren: 0.1,
+      },
+    },
   };
 
   const itemVariants = {
@@ -60,32 +74,32 @@ export function TestimonialsSection() {
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.5 }
-    }
+      transition: { duration: 0.5 },
+    },
   };
 
   const slideVariants = {
     enter: (direction: number) => ({
       x: direction > 0 ? 1000 : -1000,
-      opacity: 0
+      opacity: 0,
     }),
     center: {
       zIndex: 1,
       x: 0,
-      opacity: 1
+      opacity: 1,
     },
     exit: (direction: number) => ({
       zIndex: 0,
       x: direction < 0 ? 1000 : -1000,
-      opacity: 0
-    })
+      opacity: 0,
+    }),
   };
 
   const categoryColors = {
-    relationships: 'bg-pink-100 text-pink-700 border-pink-200',
-    money: 'bg-green-100 text-green-700 border-green-200', 
-    health: 'glassmorphism text-primary border-primary/30',
-    'self-realization': 'bg-purple-100 text-purple-700 border-purple-200'
+    relationships: "bg-pink-100 text-pink-700 border-pink-200",
+    money: "bg-green-100 text-green-700 border-green-200",
+    health: "glassmorphism text-primary border-primary/30",
+    "self-realization": "bg-purple-100 text-purple-700 border-purple-200",
   };
 
   return (
@@ -95,7 +109,7 @@ export function TestimonialsSection() {
         <div className="absolute top-20 left-20 w-40 h-40 bg-accent/10 rounded-full opacity-50 blur-xl" />
         <div className="absolute bottom-20 right-10 w-28 h-28 bg-primary/15 rounded-full opacity-40 blur-xl" />
       </div>
-      
+
       <div className="relative z-10 container mx-auto px-4">
         <motion.div
           variants={containerVariants}
@@ -105,25 +119,29 @@ export function TestimonialsSection() {
           className="text-center mb-12"
         >
           <motion.div variants={itemVariants} className="mb-6">
-            <Badge variant="outline" className="glassmorphism border-primary/30 px-4 py-2">
+            <Badge
+              variant="outline"
+              className="glassmorphism border-primary/30 px-4 py-2"
+            >
               <Heart className="w-4 h-4 mr-2" />
               Отзывы клиентов
             </Badge>
           </motion.div>
 
-          <motion.h2 
+          <motion.h2
             variants={itemVariants}
             className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6"
           >
-            Истории тех, кто уже{' '}
+            Истории тех, кто уже{" "}
             <span className="text-gradient">прошёл свою игру</span>
           </motion.h2>
 
-          <motion.p 
+          <motion.p
             variants={itemVariants}
             className="text-xl text-muted-foreground max-w-3xl mx-auto"
           >
-            Настоящие люди, настоящие изменения. Каждая история уникальна, но объединяет их одно — решение действовать.
+            Настоящие люди, настоящие изменения. Каждая история уникальна, но
+            объединяет их одно — решение действовать.
           </motion.p>
         </motion.div>
 
@@ -137,23 +155,23 @@ export function TestimonialsSection() {
         >
           <div className="glassmorphism rounded-lg p-1 inline-flex">
             {[
-              { key: 'video', label: 'Видеоотзывы', icon: Play },
-              { key: 'text', label: 'Отзывы', icon: Quote },
-              { key: 'cases', label: 'Было → Стало', icon: TrendingUp }
+              { key: "video", label: "Видеоотзывы", icon: Play },
+              { key: "text", label: "Отзывы", icon: Quote },
+              { key: "cases", label: "Было → Стало", icon: TrendingUp },
             ].map((tab) => {
               const IconComponent = tab.icon;
               return (
                 <button
                   key={tab.key}
                   onClick={() => {
-                    setActiveTab(tab.key as 'text' | 'video' | 'cases');
+                    setActiveTab(tab.key as "text" | "video" | "cases");
                     setCurrentTestimonial(0);
                     setCurrentCase(0);
                   }}
                   className={`px-6 py-3 rounded-md font-semibold transition-all duration-200 flex items-center gap-2 ${
                     activeTab === tab.key
-                      ? 'glassmorphism-card shadow-lg'
-                      : 'text-muted-foreground hover:text-foreground'
+                      ? "glassmorphism-card shadow-lg"
+                      : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   <IconComponent className="w-4 h-4" />
@@ -167,7 +185,7 @@ export function TestimonialsSection() {
         {/* Content */}
         <div className="max-w-6xl mx-auto">
           {/* Video testimonials */}
-          {activeTab === 'video' && (
+          {activeTab === "video" && (
             <motion.div
               variants={containerVariants}
               initial="hidden"
@@ -200,7 +218,8 @@ export function TestimonialsSection() {
                       <div>
                         <p className="text-sm opacity-80">Видеоотзыв</p>
                         <p className="font-semibold">
-                          {videoTestimonials[currentTestimonial]?.name}, {videoTestimonials[currentTestimonial]?.age} лет
+                          {videoTestimonials[currentTestimonial]?.name},{" "}
+                          {videoTestimonials[currentTestimonial]?.age} лет
                         </p>
                       </div>
                     </div>
@@ -246,7 +265,8 @@ export function TestimonialsSection() {
                             {videoTestimonials[currentTestimonial]?.result}
                           </h3>
                           <p className="text-muted-foreground">
-                            Проблема: {videoTestimonials[currentTestimonial]?.problem}
+                            Проблема:{" "}
+                            {videoTestimonials[currentTestimonial]?.problem}
                           </p>
                         </div>
 
@@ -260,11 +280,15 @@ export function TestimonialsSection() {
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-1">
                             {[...Array(5)].map((_, i) => (
-                              <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                              <Star
+                                key={i}
+                                className="w-4 h-4 fill-yellow-400 text-yellow-400"
+                              />
                             ))}
                           </div>
                           <div className="text-sm text-muted-foreground">
-                            Длительность: {videoTestimonials[currentTestimonial]?.duration}
+                            Длительность:{" "}
+                            {videoTestimonials[currentTestimonial]?.duration}
                           </div>
                         </div>
                       </CardContent>
@@ -276,7 +300,7 @@ export function TestimonialsSection() {
           )}
 
           {/* Text testimonials */}
-          {activeTab === 'text' && (
+          {activeTab === "text" && (
             <motion.div
               variants={containerVariants}
               initial="hidden"
@@ -302,14 +326,20 @@ export function TestimonialsSection() {
                             />
                             <div>
                               <h4 className="font-bold">
-                                {testimonial.name}{testimonial.age && `, ${testimonial.age} лет`}
+                                {testimonial.name}
+                                {testimonial.age && `, ${testimonial.age} лет`}
                               </h4>
-                              <p className="text-sm text-muted-foreground">{testimonial.gameType}</p>
+                              <p className="text-sm text-muted-foreground">
+                                {testimonial.gameType}
+                              </p>
                             </div>
                           </div>
                           <div className="flex items-center gap-1">
                             {[...Array(5)].map((_, i) => (
-                              <Star key={i} className="w-3 h-3 fill-yellow-400 text-yellow-400" />
+                              <Star
+                                key={i}
+                                className="w-3 h-3 fill-yellow-400 text-yellow-400"
+                              />
                             ))}
                           </div>
                         </div>
@@ -321,10 +351,9 @@ export function TestimonialsSection() {
                       <blockquote className="text-foreground text-sm leading-relaxed mb-4 relative">
                         <Quote className="absolute -top-1 -left-1 w-4 h-4 text-muted-foreground/50" />
                         <div className="pl-4">
-                          {testimonial.text.length > 200 
-                            ? `${testimonial.text.substring(0, 200)}...` 
-                            : testimonial.text
-                          }
+                          {testimonial.text.length > 200
+                            ? `${testimonial.text.substring(0, 200)}...`
+                            : testimonial.text}
                         </div>
                       </blockquote>
 
@@ -339,7 +368,7 @@ export function TestimonialsSection() {
           )}
 
           {/* Transformation cases */}
-          {activeTab === 'cases' && (
+          {activeTab === "cases" && (
             <motion.div
               variants={containerVariants}
               initial="hidden"
@@ -360,20 +389,25 @@ export function TestimonialsSection() {
                     <Card className="glassmorphism-card overflow-hidden">
                       <CardContent className="p-8">
                         <div className="text-center mb-8">
-                          <Badge 
-                            variant="outline" 
+                          <Badge
+                            variant="outline"
                             className={`mb-4 ${categoryColors[TRANSFORMATION_CASES[currentCase].category]}`}
                           >
-                            {TRANSFORMATION_CASES[currentCase].category === 'relationships' && 'Отношения'}
-                            {TRANSFORMATION_CASES[currentCase].category === 'money' && 'Деньги'}
-                            {TRANSFORMATION_CASES[currentCase].category === 'health' && 'Здоровье'}
-                            {TRANSFORMATION_CASES[currentCase].category === 'self-realization' && 'Самореализация'}
+                            {TRANSFORMATION_CASES[currentCase].category ===
+                              "relationships" && "Отношения"}
+                            {TRANSFORMATION_CASES[currentCase].category ===
+                              "money" && "Деньги"}
+                            {TRANSFORMATION_CASES[currentCase].category ===
+                              "health" && "Здоровье"}
+                            {TRANSFORMATION_CASES[currentCase].category ===
+                              "self-realization" && "Самореализация"}
                           </Badge>
                           <h3 className="text-2xl font-bold mb-2">
                             {TRANSFORMATION_CASES[currentCase].title}
                           </h3>
                           <p className="text-muted-foreground">
-                            {TRANSFORMATION_CASES[currentCase].method} • {TRANSFORMATION_CASES[currentCase].timeframe}
+                            {TRANSFORMATION_CASES[currentCase].method} •{" "}
+                            {TRANSFORMATION_CASES[currentCase].timeframe}
                           </p>
                         </div>
 
@@ -383,7 +417,9 @@ export function TestimonialsSection() {
                             <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
                               <div className="text-2xl">😔</div>
                             </div>
-                            <h4 className="font-bold text-red-700 mb-3">БЫЛО:</h4>
+                            <h4 className="font-bold text-red-700 mb-3">
+                              БЫЛО:
+                            </h4>
                             <p className="text-foreground leading-relaxed">
                               {TRANSFORMATION_CASES[currentCase].before}
                             </p>
@@ -406,7 +442,9 @@ export function TestimonialsSection() {
                             <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
                               <div className="text-2xl">✨</div>
                             </div>
-                            <h4 className="font-bold text-green-700 mb-3">СТАЛО:</h4>
+                            <h4 className="font-bold text-green-700 mb-3">
+                              СТАЛО:
+                            </h4>
                             <p className="text-foreground leading-relaxed">
                               {TRANSFORMATION_CASES[currentCase].after}
                             </p>
@@ -438,7 +476,7 @@ export function TestimonialsSection() {
                       key={index}
                       onClick={() => setCurrentCase(index)}
                       className={`w-2 h-2 rounded-full transition-colors ${
-                        currentCase === index ? 'bg-primary' : 'bg-muted'
+                        currentCase === index ? "bg-primary" : "bg-muted"
                       }`}
                     />
                   ))}
@@ -463,10 +501,13 @@ export function TestimonialsSection() {
                 Ваша история может быть следующей
               </h3>
               <p className="text-muted-foreground mb-6">
-                Каждый день сотни людей принимают решение изменить свою жизнь. 
+                Каждый день сотни людей принимают решение изменить свою жизнь.
                 Присоединяйтесь к тем, кто уже сделал этот шаг.
               </p>
-              <Button size="lg" className="gradient-primary text-primary-foreground hover:shadow-xl">
+              <Button
+                size="lg"
+                className="gradient-primary text-primary-foreground hover:shadow-xl"
+              >
                 <Heart className="w-4 h-4 mr-2" />
                 Начать свою трансформацию
               </Button>

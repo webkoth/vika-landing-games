@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { motion } from 'framer-motion';
-import { Button } from '@/components/ui/button';
-import { ArrowRight, Play } from 'lucide-react';
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { ArrowRight, Play } from "lucide-react";
 
 export function HeroSection() {
   const containerVariants = {
@@ -11,9 +11,9 @@ export function HeroSection() {
       opacity: 1,
       transition: {
         duration: 0.5,
-        staggerChildren: 0.2
-      }
-    }
+        staggerChildren: 0.2,
+      },
+    },
   };
 
   const itemVariants = {
@@ -21,8 +21,8 @@ export function HeroSection() {
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.6, ease: 'easeOut' as const }
-    }
+      transition: { duration: 0.6, ease: "easeOut" as const },
+    },
   };
 
   const floatingVariants = {
@@ -31,22 +31,22 @@ export function HeroSection() {
       transition: {
         duration: 4,
         repeat: Infinity,
-        ease: 'easeInOut' as const
-      }
-    }
+        ease: "easeInOut" as const,
+      },
+    },
   };
 
   return (
-    <section 
-      id="hero" 
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+    <section
+      id="hero"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden px-4 sm:px-0"
     >
       {/* Background image */}
       <div className="absolute inset-0">
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-10"
           style={{
-            backgroundImage: `url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80')`
+            backgroundImage: `url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80')`,
           }}
         />
         <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5" />
@@ -73,7 +73,7 @@ export function HeroSection() {
         />
       </div>
 
-      <div className="relative z-10 container mx-auto px-4 text-center">
+      <div className="relative z-10 container mx-auto text-center">
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -81,21 +81,25 @@ export function HeroSection() {
           className="max-w-5xl mx-auto"
         >
           {/* Badge */}
-          <motion.div 
+          <motion.div
             variants={itemVariants}
-            className="inline-flex items-center gap-2 glassmorphism rounded-full px-4 py-2 mb-6 shadow-lg"
+            className="inline-flex items-center gap-2 glassmorphism rounded-full px-3 py-2 mb-4 sm:mb-6 shadow-lg text-xs sm:text-sm"
           >
             <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
-            <span className="text-sm font-medium">15+ лет практики • 2000+ трансформаций</span>
+            <span className="font-medium">
+              <span className="hidden sm:inline">
+                15+ лет практики • 2000+ трансформаций
+              </span>
+              <span className="sm:hidden">15+ лет • 2000+ клиентов</span>
+            </span>
           </motion.div>
 
           {/* Main heading with pattern interrupt */}
-          <motion.h1 
+          <motion.h1
             variants={itemVariants}
-            className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight"
+            className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold mb-4 sm:mb-6 leading-tight px-2 sm:px-0"
           >
-            Когда жизнь ставит в тупик,{' '}
-            <br className="hidden md:block" />
+            Когда жизнь ставит в тупик, <br className="hidden sm:block" />
             <span className="text-gradient">а традиционная терапия пугает</span>
             <motion.span
               animate={{ scale: [1, 1.1, 1] }}
@@ -107,30 +111,33 @@ export function HeroSection() {
           </motion.h1>
 
           {/* Subtitle with solution */}
-          <motion.p 
+          <motion.p
             variants={itemVariants}
-            className="text-xl md:text-2xl lg:text-3xl text-muted-foreground mb-8 max-w-4xl mx-auto leading-relaxed font-light"
+            className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-muted-foreground mb-6 sm:mb-8 max-w-4xl mx-auto leading-relaxed font-light px-2 sm:px-0"
           >
-            Откройте мощь{' '}
-            <span className="font-semibold text-gradient">трансформационных игр</span>{' '}
-            — безопасный способ найти ответы{' '}
+            Откройте мощь{" "}
+            <span className="font-semibold text-gradient">
+              трансформационных игр
+            </span>{" "}
+            — безопасный способ найти ответы{" "}
             <span className="italic">без сопротивления психики</span>
           </motion.p>
 
           {/* Benefits preview */}
-          <motion.div 
+          <motion.div
             variants={itemVariants}
-            className="flex flex-wrap justify-center gap-4 mb-12"
+            className="flex flex-wrap justify-center gap-2 sm:gap-4 mb-8 sm:mb-12 px-2 sm:px-0"
           >
             {[
-              '🎯 Результат за одну сессию',
-              '🛡️ Безопасный формат без суда',
-              '🎮 Игра вместо тяжелой терапии'
+              "🎯 Результат за сессию",
+              "🛡️ Безопасный формат",
+              "🎮 Игра, не терапия",
             ].map((benefit, index) => (
               <motion.div
                 key={index}
                 whileHover={{ scale: 1.05 }}
-                className="glassmorphism rounded-lg px-4 py-2 text-sm md:text-base font-medium shadow-lg glassmorphism-hover"
+                whileTap={{ scale: 0.95 }}
+                className="glassmorphism rounded-lg px-3 sm:px-4 py-2 text-xs sm:text-sm md:text-base font-medium shadow-lg glassmorphism-hover touch-manipulation"
               >
                 {benefit}
               </motion.div>
@@ -138,19 +145,21 @@ export function HeroSection() {
           </motion.div>
 
           {/* CTA Buttons */}
-          <motion.div 
+          <motion.div
             variants={itemVariants}
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+            className="flex flex-col gap-3 sm:gap-4 justify-center items-center px-4 sm:px-0"
           >
             <motion.div
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
+              className="w-full sm:w-auto"
             >
-              <Button 
-                size="lg" 
-                className="gradient-primary text-primary-foreground px-8 py-4 rounded-lg font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-300 group"
+              <Button
+                size="lg"
+                className="gradient-primary text-primary-foreground px-6 sm:px-8 py-4 rounded-lg font-semibold text-base sm:text-lg shadow-lg hover:shadow-xl transition-all duration-300 group w-full sm:w-auto min-h-[48px] touch-manipulation"
               >
-                Выбрать свою игру
+                <span className="hidden sm:inline">Выбрать свою игру</span>
+                <span className="sm:hidden">Выбрать игру</span>
                 <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
               </Button>
             </motion.div>
@@ -158,34 +167,38 @@ export function HeroSection() {
             <motion.div
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
+              className="w-full sm:w-auto"
             >
-              <Button 
+              <Button
                 variant="outline"
                 size="lg"
-                className="border-2 border-primary text-primary glassmorphism px-8 py-4 rounded-lg font-semibold text-lg group glassmorphism-hover"
+                className="border-2 border-primary text-primary glassmorphism px-6 sm:px-8 py-4 rounded-lg font-semibold text-base sm:text-lg group glassmorphism-hover w-full sm:w-auto min-h-[48px] touch-manipulation"
               >
                 <Play className="mr-2 h-5 w-5 group-hover:scale-110 transition-transform" />
-                Консультация 15 минут
+                <span className="hidden sm:inline">Консультация 15 минут</span>
+                <span className="sm:hidden">Консультация</span>
               </Button>
             </motion.div>
           </motion.div>
 
           {/* Trust indicators */}
-          <motion.div 
+          <motion.div
             variants={itemVariants}
-            className="mt-12 text-center"
+            className="mt-8 sm:mt-12 text-center px-4 sm:px-0"
           >
-            <p className="text-sm text-muted-foreground mb-4">Мне доверяют</p>
-            <div className="flex flex-wrap justify-center items-center gap-8 opacity-60">
+            <p className="text-xs sm:text-sm text-muted-foreground mb-3 sm:mb-4">
+              Мне доверяют
+            </p>
+            <div className="flex flex-wrap justify-center items-center gap-4 sm:gap-8 opacity-60">
               {[
-                'Сертифицированный специалист',
-                '8 методик в арсенале',
-                'Гарантия результата'
+                "Сертифицированный специалист",
+                "8 методик в арсенале",
+                "Гарантия результата",
               ].map((trust, index) => (
                 <motion.div
                   key={index}
                   whileHover={{ opacity: 1 }}
-                  className="text-sm font-medium text-muted-foreground"
+                  className="text-xs sm:text-sm font-medium text-muted-foreground text-center"
                 >
                   {trust}
                 </motion.div>

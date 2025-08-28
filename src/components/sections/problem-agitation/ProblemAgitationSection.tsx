@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { CheckCircle2, Circle, AlertTriangle, Heart } from 'lucide-react';
-import { CHECKLIST_ITEMS, getChecklistResult } from '@/lib/constants/checklist';
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { CheckCircle2, Circle, AlertTriangle, Heart } from "lucide-react";
+import { CHECKLIST_ITEMS, getChecklistResult } from "@/lib/constants/checklist";
 
 export function ProblemAgitationSection() {
   const [selectedItems, setSelectedItems] = useState<Set<string>>(new Set());
@@ -19,7 +19,7 @@ export function ProblemAgitationSection() {
       newSelected.add(itemId);
     }
     setSelectedItems(newSelected);
-    
+
     // Показать результат если выбрано 3+ пунктов
     setShowResult(newSelected.size >= 3);
   };
@@ -33,9 +33,9 @@ export function ProblemAgitationSection() {
       opacity: 1,
       transition: {
         duration: 0.5,
-        staggerChildren: 0.1
-      }
-    }
+        staggerChildren: 0.1,
+      },
+    },
   };
 
   const itemVariants = {
@@ -43,8 +43,8 @@ export function ProblemAgitationSection() {
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.4 }
-    }
+      transition: { duration: 0.4 },
+    },
   };
 
   const resultVariants = {
@@ -55,9 +55,9 @@ export function ProblemAgitationSection() {
       y: 0,
       transition: {
         duration: 0.5,
-        ease: 'easeOut' as const
-      }
-    }
+        ease: "easeOut" as const,
+      },
+    },
   };
 
   return (
@@ -67,12 +67,12 @@ export function ProblemAgitationSection() {
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-5"
           style={{
-            backgroundImage: `url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')`
+            backgroundImage: `url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')`,
           }}
         />
         <div className="absolute inset-0 bg-gradient-to-br from-destructive/5 via-transparent to-primary/5" />
       </div>
-      
+
       <div className="relative z-10 container mx-auto px-4">
         <motion.div
           variants={containerVariants}
@@ -82,32 +82,32 @@ export function ProblemAgitationSection() {
           className="text-center mb-12"
         >
           <motion.div variants={itemVariants} className="mb-6">
-            <Badge variant="outline" className="glassmorphism text-destructive border-destructive/30 px-4 py-2">
+            <Badge
+              variant="outline"
+              className="glassmorphism text-destructive border-destructive/30 px-4 py-2"
+            >
               <AlertTriangle className="w-4 h-4 mr-2" />
               Честная самодиагностика
             </Badge>
           </motion.div>
 
-          <motion.h2 
+          <motion.h2
             variants={itemVariants}
             className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6"
           >
             Узнаёте себя?
           </motion.h2>
 
-          <motion.p 
+          <motion.p
             variants={itemVariants}
             className="text-xl text-muted-foreground max-w-3xl mx-auto mb-8"
           >
-            Отметьте ситуации, которые откликаются. Будьте честны с собой — 
-            это первый шаг к изменениям.
+            Отметьте ситуации, которые откликаются. Будьте честны с собой — это
+            первый шаг к изменениям.
           </motion.p>
 
           {/* Progress indicator */}
-          <motion.div 
-            variants={itemVariants}
-            className="max-w-md mx-auto mb-8"
-          >
+          <motion.div variants={itemVariants} className="max-w-md mx-auto mb-8">
             <div className="flex justify-between text-sm text-muted-foreground mb-2">
               <span>Выбрано: {selectedCount}</span>
               <span>из {CHECKLIST_ITEMS.length}</span>
@@ -116,7 +116,9 @@ export function ProblemAgitationSection() {
               <motion.div
                 className="gradient-primary h-2 rounded-full"
                 initial={{ width: 0 }}
-                animate={{ width: `${(selectedCount / CHECKLIST_ITEMS.length) * 100}%` }}
+                animate={{
+                  width: `${(selectedCount / CHECKLIST_ITEMS.length) * 100}%`,
+                }}
                 transition={{ duration: 0.3 }}
               />
             </div>
@@ -133,7 +135,7 @@ export function ProblemAgitationSection() {
         >
           {CHECKLIST_ITEMS.map((item) => {
             const isSelected = selectedItems.has(item.id);
-            
+
             return (
               <motion.div
                 key={item.id}
@@ -144,8 +146,8 @@ export function ProblemAgitationSection() {
                 <Card
                   className={`cursor-pointer transition-all duration-300 glassmorphism-card ${
                     isSelected
-                      ? 'border-primary/50 shadow-xl ring-2 ring-primary/20'
-                      : 'hover:border-primary/30'
+                      ? "border-primary/50 shadow-xl ring-2 ring-primary/20"
+                      : "hover:border-primary/30"
                   }`}
                   onClick={() => handleItemToggle(item.id)}
                 >
@@ -158,9 +160,13 @@ export function ProblemAgitationSection() {
                       )}
                     </div>
                     <div className="flex-1">
-                      <p className={`text-sm md:text-base leading-relaxed ${
-                        isSelected ? 'text-primary font-medium' : 'text-foreground'
-                      }`}>
+                      <p
+                        className={`text-sm md:text-base leading-relaxed ${
+                          isSelected
+                            ? "text-primary font-medium"
+                            : "text-foreground"
+                        }`}
+                      >
                         {item.text}
                       </p>
                     </div>
@@ -184,14 +190,19 @@ export function ProblemAgitationSection() {
                 <motion.div
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
-                  transition={{ delay: 0.2, type: 'spring', stiffness: 200 }}
+                  transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
                   className="w-16 h-16 glassmorphism rounded-full flex items-center justify-center mx-auto mb-6"
                 >
                   <Heart className="w-8 h-8 text-primary" />
                 </motion.div>
 
                 <h3 className="text-2xl font-bold mb-4">
-                  Ваш результат: {selectedCount} {selectedCount === 1 ? 'пункт' : selectedCount < 5 ? 'пункта' : 'пунктов'}
+                  Ваш результат: {selectedCount}{" "}
+                  {selectedCount === 1
+                    ? "пункт"
+                    : selectedCount < 5
+                      ? "пункта"
+                      : "пунктов"}
                 </h3>
 
                 <p className="text-lg text-foreground mb-6 leading-relaxed">
@@ -229,10 +240,12 @@ export function ProblemAgitationSection() {
           className="text-center mt-12"
         >
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            <span className="font-semibold text-destructive">Каждый день откладывания решения</span>{' '}
-            — это упущенные возможности для{' '}
-            <span className="font-semibold text-primary">счастья</span>,{' '}
-            <span className="font-semibold text-primary">любви</span> и{' '}
+            <span className="font-semibold text-destructive">
+              Каждый день откладывания решения
+            </span>{" "}
+            — это упущенные возможности для{" "}
+            <span className="font-semibold text-primary">счастья</span>,{" "}
+            <span className="font-semibold text-primary">любви</span> и{" "}
             <span className="font-semibold text-accent">самореализации</span>.
           </p>
         </motion.div>
