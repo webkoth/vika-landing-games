@@ -1,0 +1,1 @@
+export { GamesCatalogSection } from './GamesCatalogSection';

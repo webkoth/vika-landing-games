@@ -1,0 +1,204 @@
+'use client';
+
+import { motion } from 'framer-motion';
+import { Button } from '@/components/ui/button';
+import { ArrowRight, Play } from 'lucide-react';
+
+export function HeroSection() {
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        duration: 0.5,
+        staggerChildren: 0.2
+      }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.6, ease: 'easeOut' as const }
+    }
+  };
+
+  const floatingVariants = {
+    animate: {
+      y: [-10, 10, -10],
+      transition: {
+        duration: 4,
+        repeat: Infinity,
+        ease: 'easeInOut' as const
+      }
+    }
+  };
+
+  return (
+    <section 
+      id="hero" 
+      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100"
+    >
+      {/* Animated background elements */}
+      <div className="absolute inset-0 overflow-hidden">
+        <motion.div
+          variants={floatingVariants}
+          animate="animate"
+          className="absolute top-20 left-10 w-20 h-20 bg-blue-200 rounded-full opacity-20 blur-xl"
+        />
+        <motion.div
+          variants={floatingVariants}
+          animate="animate"
+          transition={{ delay: 1 }}
+          className="absolute top-40 right-20 w-32 h-32 bg-indigo-200 rounded-full opacity-20 blur-xl"
+        />
+        <motion.div
+          variants={floatingVariants}
+          animate="animate"
+          transition={{ delay: 2 }}
+          className="absolute bottom-40 left-1/4 w-24 h-24 bg-cyan-200 rounded-full opacity-20 blur-xl"
+        />
+      </div>
+
+      <div className="relative z-10 container mx-auto px-4 text-center">
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+          className="max-w-5xl mx-auto"
+        >
+          {/* Badge */}
+          <motion.div 
+            variants={itemVariants}
+            className="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm rounded-full px-4 py-2 mb-6 shadow-sm border border-blue-100"
+          >
+            <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+            <span className="text-sm font-medium text-slate-600">15+ лет практики • 2000+ трансформаций</span>
+          </motion.div>
+
+          {/* Main heading with pattern interrupt */}
+          <motion.h1 
+            variants={itemVariants}
+            className="text-4xl md:text-6xl lg:text-7xl font-bold text-slate-800 mb-6 leading-tight"
+          >
+            Когда жизнь ставит в тупик,{' '}
+            <br className="hidden md:block" />
+            <span className="text-blue-600">а традиционная терапия пугает</span>
+            <motion.span
+              animate={{ scale: [1, 1.1, 1] }}
+              transition={{ duration: 2, repeat: Infinity, delay: 3 }}
+              className="text-slate-800"
+            >
+              ...
+            </motion.span>
+          </motion.h1>
+
+          {/* Subtitle with solution */}
+          <motion.p 
+            variants={itemVariants}
+            className="text-xl md:text-2xl lg:text-3xl text-slate-600 mb-8 max-w-4xl mx-auto leading-relaxed font-light"
+          >
+            Откройте мощь{' '}
+            <span className="font-semibold text-indigo-600">трансформационных игр</span>{' '}
+            — безопасный способ найти ответы{' '}
+            <span className="italic">без сопротивления психики</span>
+          </motion.p>
+
+          {/* Benefits preview */}
+          <motion.div 
+            variants={itemVariants}
+            className="flex flex-wrap justify-center gap-4 mb-12"
+          >
+            {[
+              '🎯 Результат за одну сессию',
+              '🛡️ Безопасный формат без суда',
+              '🎮 Игра вместо тяжелой терапии'
+            ].map((benefit, index) => (
+              <motion.div
+                key={index}
+                whileHover={{ scale: 1.05 }}
+                className="bg-white/60 backdrop-blur-sm rounded-lg px-4 py-2 text-sm md:text-base font-medium text-slate-700 shadow-sm border border-white/20"
+              >
+                {benefit}
+              </motion.div>
+            ))}
+          </motion.div>
+
+          {/* CTA Buttons */}
+          <motion.div 
+            variants={itemVariants}
+            className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+          >
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <Button 
+                size="lg" 
+                className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-lg font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-300 group"
+              >
+                Выбрать свою игру
+                <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+              </Button>
+            </motion.div>
+
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <Button 
+                variant="outline"
+                size="lg"
+                className="border-2 border-blue-600 text-blue-600 hover:bg-blue-50 px-8 py-4 rounded-lg font-semibold text-lg group bg-white/80 backdrop-blur-sm"
+              >
+                <Play className="mr-2 h-5 w-5 group-hover:scale-110 transition-transform" />
+                Консультация 15 минут
+              </Button>
+            </motion.div>
+          </motion.div>
+
+          {/* Trust indicators */}
+          <motion.div 
+            variants={itemVariants}
+            className="mt-12 text-center"
+          >
+            <p className="text-sm text-slate-500 mb-4">Мне доверяют</p>
+            <div className="flex flex-wrap justify-center items-center gap-8 opacity-60">
+              {[
+                'Сертифицированный специалист',
+                '8 методик в арсенале',
+                'Гарантия результата'
+              ].map((trust, index) => (
+                <motion.div
+                  key={index}
+                  whileHover={{ opacity: 1 }}
+                  className="text-sm font-medium text-slate-600"
+                >
+                  {trust}
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        </motion.div>
+      </div>
+
+      {/* Scroll indicator */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 2, duration: 0.5 }}
+        className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
+      >
+        <motion.div
+          animate={{ y: [0, 8, 0] }}
+          transition={{ duration: 2, repeat: Infinity }}
+          className="w-6 h-10 border-2 border-slate-400 rounded-full flex justify-center"
+        >
+          <div className="w-1 h-3 bg-slate-400 rounded-full mt-2"></div>
+        </motion.div>
+      </motion.div>
+    </section>
+  );
+}

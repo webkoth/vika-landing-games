@@ -1,0 +1,523 @@
+'use client';
+
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+import { Card, CardContent } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { 
+  Calendar, 
+  MessageCircle, 
+  Heart,
+  Phone,
+  Mail,
+  Send,
+  Clock,
+  Gift,
+  Sparkles,
+  CheckCircle2
+} from 'lucide-react';
+
+// Form validation schemas
+const gameBookingSchema = z.object({
+  name: z.string().min(2, 'Имя должно содержать минимум 2 символа'),
+  phone: z.string().min(10, 'Введите корректный номер телефона'),
+  email: z.string().email('Введите корректный email'),
+  gameType: z.string().min(1, 'Выберите тип игры'),
+  message: z.string().optional()
+});
+
+const consultationSchema = z.object({
+  name: z.string().min(2, 'Имя должно содержать минимум 2 символа'),
+  phone: z.string().min(10, 'Введите корректный номер телефона'),
+  preferredTime: z.string().min(1, 'Выберите удобное время'),
+  question: z.string().optional()
+});
+
+type GameBookingData = z.infer<typeof gameBookingSchema>;
+type ConsultationData = z.infer<typeof consultationSchema>;
+
+export function CTASection() {
+  const [activeForm, setActiveForm] = useState<'game' | 'consultation'>('game');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+
+  const gameForm = useForm<GameBookingData>({
+    resolver: zodResolver(gameBookingSchema)
+  });
+
+  const consultationForm = useForm<ConsultationData>({
+    resolver: zodResolver(consultationSchema)
+  });
+
+  const gameTypes = [
+    'Семейная расстановка',
+    'Денежный код',
+    'Мудрость тела',
+    'Поиск предназначения',
+    'Игра отношений',
+    'Исцеление внутреннего ребенка',
+    'Не знаю, помогите выбрать'
+  ];
+
+  const timeSlots = [
+    'Утром (9:00-12:00)',
+    'Днем (12:00-15:00)',
+    'Вечером (15:00-18:00)',
+    'Выходные',
+    'Любое время'
+  ];
+
+  const onGameSubmit = async (data: GameBookingData) => {
+    setIsSubmitting(true);
+    // Simulate API call
+    await new Promise(resolve => setTimeout(resolve, 2000));
+    console.log('Game booking:', data);
+    setIsSubmitted(true);
+    setIsSubmitting(false);
+  };
+
+  const onConsultationSubmit = async (data: ConsultationData) => {
+    setIsSubmitting(true);
+    // Simulate API call
+    await new Promise(resolve => setTimeout(resolve, 2000));
+    console.log('Consultation booking:', data);
+    setIsSubmitted(true);
+    setIsSubmitting(false);
+  };
+
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        duration: 0.5,
+        staggerChildren: 0.1
+      }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.5 }
+    }
+  };
+
+  if (isSubmitted) {
+    return (
+      <section id="cta" className="py-20 bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-700">
+        <div className="container mx-auto px-4 text-center">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5 }}
+            className="max-w-2xl mx-auto"
+          >
+            <Card className="bg-white/95 backdrop-blur-sm">
+              <CardContent className="p-12">
+                <motion.div
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  transition={{ delay: 0.2, type: 'spring', stiffness: 200 }}
+                  className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6"
+                >
+                  <CheckCircle2 className="w-10 h-10 text-green-600" />
+                </motion.div>
+                
+                <h2 className="text-3xl font-bold text-slate-800 mb-4">
+                  Заявка отправлена! ✨
+                </h2>
+                
+                <p className="text-lg text-slate-600 mb-6">
+                  Спасибо за доверие! Я свяжусь с вами в течение 2 часов для уточнения деталей.
+                </p>
+                
+                <div className="space-y-3 text-sm text-slate-600 mb-6">
+                  <div className="flex items-center justify-center gap-2">
+                    <Phone className="w-4 h-4" />
+                    <span>+7 (999) 123-45-67</span>
+                  </div>
+                  <div className="flex items-center justify-center gap-2">
+                    <Mail className="w-4 h-4" />
+                    <span>victoria@transformgames.ru</span>
+                  </div>
+                </div>
+
+                <p className="text-sm text-slate-500 italic">
+                  &quot;Каждое путешествие начинается с одного шага. Вы уже сделали его!&quot; 💙
+                </p>
+              </CardContent>
+            </Card>
+          </motion.div>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section id="cta" className="py-20 bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-700 relative overflow-hidden">
+      {/* Background elements */}
+      <div className="absolute inset-0 overflow-hidden">
+        <motion.div
+          animate={{ 
+            y: [-20, 20, -20],
+            x: [-10, 10, -10]
+          }}
+          transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' as const }}
+          className="absolute top-20 left-10 w-32 h-32 bg-white/10 rounded-full blur-xl"
+        />
+        <motion.div
+          animate={{ 
+            y: [20, -20, 20],
+            x: [10, -10, 10]
+          }}
+          transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' as const }}
+          className="absolute bottom-20 right-10 w-24 h-24 bg-purple-300/20 rounded-full blur-xl"
+        />
+      </div>
+
+      <div className="relative z-10 container mx-auto px-4">
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          className="text-center mb-12"
+        >
+          <motion.div variants={itemVariants} className="mb-6">
+            <Badge className="bg-white/20 text-white border-white/30 px-4 py-2">
+              <Sparkles className="w-4 h-4 mr-2" />
+              Последний шаг к изменениям
+            </Badge>
+          </motion.div>
+
+          <motion.h2 
+            variants={itemVariants}
+            className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6"
+          >
+            Готовы играть в{' '}
+            <span className="bg-gradient-to-r from-yellow-300 to-orange-300 bg-clip-text text-transparent">
+              свою лучшую жизнь?
+            </span>
+          </motion.h2>
+
+          <motion.p 
+            variants={itemVariants}
+            className="text-xl text-blue-100 max-w-3xl mx-auto mb-8"
+          >
+            Есть силы. Есть выход. Всегда! Выберите удобный для вас способ связи.
+          </motion.p>
+        </motion.div>
+
+        {/* Form selection */}
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.5 }}
+          className="flex justify-center mb-8"
+        >
+          <div className="bg-white/10 backdrop-blur-sm rounded-xl p-1 inline-flex">
+            <button
+              onClick={() => setActiveForm('game')}
+              className={`px-6 py-3 rounded-lg font-semibold transition-all duration-200 flex items-center gap-2 ${
+                activeForm === 'game'
+                  ? 'bg-white text-blue-600 shadow-lg'
+                  : 'text-white hover:bg-white/10'
+              }`}
+            >
+              <Calendar className="w-4 h-4" />
+              Записаться на игру
+            </button>
+            <button
+              onClick={() => setActiveForm('consultation')}
+              className={`px-6 py-3 rounded-lg font-semibold transition-all duration-200 flex items-center gap-2 ${
+                activeForm === 'consultation'
+                  ? 'bg-white text-blue-600 shadow-lg'
+                  : 'text-white hover:bg-white/10'
+              }`}
+            >
+              <MessageCircle className="w-4 h-4" />
+              Бесплатная консультация
+            </button>
+          </div>
+        </motion.div>
+
+        <div className="max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+            {/* Form */}
+            <motion.div
+              variants={itemVariants}
+              initial="hidden"
+              animate="visible"
+            >
+              <Card className="bg-white/95 backdrop-blur-sm">
+                <CardContent className="p-8">
+                  {activeForm === 'game' ? (
+                    <div>
+                      <div className="mb-6">
+                        <h3 className="text-2xl font-bold text-slate-800 mb-2">
+                          Запись на игру
+                        </h3>
+                        <p className="text-slate-600">
+                          Выберите игру и оставьте контакты. Я свяжусь с вами для уточнения деталей.
+                        </p>
+                      </div>
+
+                      <form onSubmit={gameForm.handleSubmit(onGameSubmit)} className="space-y-4">
+                        <div>
+                          <Input
+                            placeholder="Ваше имя *"
+                            {...gameForm.register('name')}
+                            className="h-12"
+                          />
+                          {gameForm.formState.errors.name && (
+                            <p className="text-red-500 text-sm mt-1">
+                              {gameForm.formState.errors.name.message}
+                            </p>
+                          )}
+                        </div>
+
+                        <div>
+                          <Input
+                            placeholder="Телефон *"
+                            type="tel"
+                            {...gameForm.register('phone')}
+                            className="h-12"
+                          />
+                          {gameForm.formState.errors.phone && (
+                            <p className="text-red-500 text-sm mt-1">
+                              {gameForm.formState.errors.phone.message}
+                            </p>
+                          )}
+                        </div>
+
+                        <div>
+                          <Input
+                            placeholder="Email *"
+                            type="email"
+                            {...gameForm.register('email')}
+                            className="h-12"
+                          />
+                          {gameForm.formState.errors.email && (
+                            <p className="text-red-500 text-sm mt-1">
+                              {gameForm.formState.errors.email.message}
+                            </p>
+                          )}
+                        </div>
+
+                        <div>
+                          <select
+                            {...gameForm.register('gameType')}
+                            className="w-full h-12 px-3 rounded-md border border-slate-300 bg-white text-slate-900"
+                          >
+                            <option value="">Выберите тип игры *</option>
+                            {gameTypes.map(type => (
+                              <option key={type} value={type}>{type}</option>
+                            ))}
+                          </select>
+                          {gameForm.formState.errors.gameType && (
+                            <p className="text-red-500 text-sm mt-1">
+                              {gameForm.formState.errors.gameType.message}
+                            </p>
+                          )}
+                        </div>
+
+                        <div>
+                          <textarea
+                            placeholder="Опишите коротко вашу ситуацию (необязательно)"
+                            {...gameForm.register('message')}
+                            rows={3}
+                            className="w-full px-3 py-3 rounded-md border border-slate-300 bg-white text-slate-900 resize-none"
+                          />
+                        </div>
+
+                        <Button 
+                          type="submit" 
+                          className="w-full h-12 bg-blue-600 hover:bg-blue-700 text-white font-semibold"
+                          disabled={isSubmitting}
+                        >
+                          {isSubmitting ? (
+                            <div className="flex items-center gap-2">
+                              <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                              Отправляю...
+                            </div>
+                          ) : (
+                            <>
+                              <Send className="w-4 h-4 mr-2" />
+                              Записаться на игру
+                            </>
+                          )}
+                        </Button>
+                      </form>
+                    </div>
+                  ) : (
+                    <div>
+                      <div className="mb-6">
+                        <div className="flex items-center gap-2 mb-2">
+                          <Gift className="w-6 h-6 text-blue-600" />
+                          <h3 className="text-2xl font-bold text-slate-800">
+                            Бесплатная консультация
+                          </h3>
+                        </div>
+                        <p className="text-slate-600">
+                          15 минут, чтобы понять, подходят ли вам игровые методики.
+                        </p>
+                      </div>
+
+                      <form onSubmit={consultationForm.handleSubmit(onConsultationSubmit)} className="space-y-4">
+                        <div>
+                          <Input
+                            placeholder="Ваше имя *"
+                            {...consultationForm.register('name')}
+                            className="h-12"
+                          />
+                          {consultationForm.formState.errors.name && (
+                            <p className="text-red-500 text-sm mt-1">
+                              {consultationForm.formState.errors.name.message}
+                            </p>
+                          )}
+                        </div>
+
+                        <div>
+                          <Input
+                            placeholder="Телефон *"
+                            type="tel"
+                            {...consultationForm.register('phone')}
+                            className="h-12"
+                          />
+                          {consultationForm.formState.errors.phone && (
+                            <p className="text-red-500 text-sm mt-1">
+                              {consultationForm.formState.errors.phone.message}
+                            </p>
+                          )}
+                        </div>
+
+                        <div>
+                          <select
+                            {...consultationForm.register('preferredTime')}
+                            className="w-full h-12 px-3 rounded-md border border-slate-300 bg-white text-slate-900"
+                          >
+                            <option value="">Удобное время для звонка *</option>
+                            {timeSlots.map(slot => (
+                              <option key={slot} value={slot}>{slot}</option>
+                            ))}
+                          </select>
+                          {consultationForm.formState.errors.preferredTime && (
+                            <p className="text-red-500 text-sm mt-1">
+                              {consultationForm.formState.errors.preferredTime.message}
+                            </p>
+                          )}
+                        </div>
+
+                        <div>
+                          <textarea
+                            placeholder="Ваш главный вопрос (необязательно)"
+                            {...consultationForm.register('question')}
+                            rows={3}
+                            className="w-full px-3 py-3 rounded-md border border-slate-300 bg-white text-slate-900 resize-none"
+                          />
+                        </div>
+
+                        <Button 
+                          type="submit" 
+                          className="w-full h-12 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold"
+                          disabled={isSubmitting}
+                        >
+                          {isSubmitting ? (
+                            <div className="flex items-center gap-2">
+                              <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                              Отправляю...
+                            </div>
+                          ) : (
+                            <>
+                              <MessageCircle className="w-4 h-4 mr-2" />
+                              Заказать консультацию
+                            </>
+                          )}
+                        </Button>
+                      </form>
+                    </div>
+                  )}
+
+                  <div className="mt-6 pt-6 border-t border-slate-200">
+                    <div className="flex items-center justify-center gap-4 text-sm text-slate-600">
+                      <div className="flex items-center gap-1">
+                        <Clock className="w-4 h-4" />
+                        <span>Отвечаю в течение 2 часов</span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <Heart className="w-4 h-4" />
+                        <span>Полная конфиденциальность</span>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
+
+            {/* Contact info */}
+            <motion.div
+              variants={itemVariants}
+              initial="hidden"
+              animate="visible"
+              className="space-y-6"
+            >
+              <Card className="bg-white/10 backdrop-blur-sm border-white/20">
+                <CardContent className="p-8">
+                  <h3 className="text-2xl font-bold text-white mb-6">
+                    Или свяжитесь со мной напрямую
+                  </h3>
+                  
+                  <div className="space-y-4">
+                    <div className="flex items-center gap-3 text-white">
+                      <div className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center">
+                        <Phone className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <p className="font-semibold">+7 (999) 123-45-67</p>
+                        <p className="text-blue-100 text-sm">WhatsApp, Telegram, звонок</p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-3 text-white">
+                      <div className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center">
+                        <Mail className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <p className="font-semibold">victoria@transformgames.ru</p>
+                        <p className="text-blue-100 text-sm">Отвечаю в течение 2 часов</p>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-gradient-to-r from-yellow-400/20 to-orange-400/20 border-yellow-300/30">
+                <CardContent className="p-8">
+                  <div className="text-center">
+                    <Sparkles className="w-12 h-12 text-yellow-300 mx-auto mb-4" />
+                    <h4 className="text-xl font-bold text-white mb-3">
+                      Особый подарок
+                    </h4>
+                    <p className="text-blue-100 text-sm leading-relaxed">
+                      Каждый, кто запишется на игру в течение этой недели, 
+                      получает в подарок мини-книгу &quot;5 шагов к внутренней гармонии&quot;
+                    </p>
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
