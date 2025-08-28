@@ -73,7 +73,7 @@ export function SolutionSection() {
   };
 
   return (
-    <section id="solution" className="py-20 bg-gradient-to-b from-slate-50 to-white">
+    <section id="solution" className="py-20">
       <div className="container mx-auto px-4">
         <motion.div
           variants={containerVariants}
@@ -83,7 +83,7 @@ export function SolutionSection() {
           className="text-center mb-12"
         >
           <motion.div variants={itemVariants} className="mb-6">
-            <Badge variant="outline" className="bg-green-50 text-green-600 border-green-200 px-4 py-2">
+            <Badge variant="outline" className="glassmorphism border-primary/30 px-4 py-2">
               <Heart className="w-4 h-4 mr-2" />
               Решение найдено
             </Badge>
@@ -91,16 +91,16 @@ export function SolutionSection() {
 
           <motion.h2 
             variants={itemVariants}
-            className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-800 mb-6"
+            className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6"
           >
             Психологические игры:
             <br />
-            <span className="text-blue-600">когда терапия не похожа на терапию</span>
+            <span className="text-gradient">когда терапия не похожа на терапию</span>
           </motion.h2>
 
           <motion.p 
             variants={itemVariants}
-            className="text-xl text-slate-600 max-w-3xl mx-auto"
+            className="text-xl text-muted-foreground max-w-3xl mx-auto"
           >
             История о том, как я нашла способ помогать людям быстрее, глубже и безопаснее
           </motion.p>
@@ -114,17 +114,17 @@ export function SolutionSection() {
           className="max-w-6xl mx-auto"
         >
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-            <TabsList className="grid w-full grid-cols-2 h-auto p-1 bg-white shadow-sm">
+            <TabsList className="grid w-full grid-cols-2 h-auto p-1 glassmorphism shadow-lg">
               <TabsTrigger 
                 value="story" 
-                className="text-base font-semibold py-4 data-[state=active]:bg-blue-600 data-[state=active]:text-white"
+                className="text-base font-semibold py-4 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
               >
                 <Star className="w-5 h-5 mr-2" />
                 Моя история
               </TabsTrigger>
               <TabsTrigger 
                 value="benefits" 
-                className="text-base font-semibold py-4 data-[state=active]:bg-blue-600 data-[state=active]:text-white"
+                className="text-base font-semibold py-4 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
               >
                 <Zap className="w-5 h-5 mr-2" />
                 3 преимущества метода
@@ -145,31 +145,31 @@ export function SolutionSection() {
                       className="flex gap-4"
                     >
                       <div className="flex-shrink-0">
-                        <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-sm">
+                        <div className="w-8 h-8 gradient-primary rounded-full flex items-center justify-center text-primary-foreground font-bold text-sm">
                           {index + 1}
                         </div>
                       </div>
                       <div>
-                        <h4 className="font-semibold text-slate-800 mb-2">{point.title}</h4>
-                        <p className="text-slate-600">{point.description}</p>
+                        <h4 className="font-semibold mb-2">{point.title}</h4>
+                        <p className="text-muted-foreground">{point.description}</p>
                       </div>
                     </motion.div>
                   ))}
                 </div>
 
                 {/* Story card */}
-                <Card className="bg-gradient-to-br from-blue-50 to-indigo-50 border-blue-200">
+                <Card className="glassmorphism-card gradient-accent border-primary/20">
                   <CardContent className="p-8">
                     <div className="mb-6">
-                      <div className="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mb-4">
-                        <Heart className="w-10 h-10 text-blue-600" />
+                      <div className="w-20 h-20 glassmorphism rounded-full flex items-center justify-center mb-4">
+                        <Heart className="w-10 h-10 text-primary" />
                       </div>
-                      <h3 className="text-xl font-bold text-slate-800 mb-4">
+                      <h3 className="text-xl font-bold mb-4">
                         Виктория, ваш проводник в мир изменений
                       </h3>
                     </div>
                     
-                    <blockquote className="text-slate-700 italic leading-relaxed mb-6">
+                    <blockquote className="text-foreground italic leading-relaxed mb-6">
                       &quot;Помню свою первую игру-расстановку. Клиент годами ходил к терапевтам, 
                       а за 4 часа мы вскрыли корень его семейного конфликта. Он плакал от облегчения: 
                       &apos;Наконец-то я понял, что происходило!&apos; 
@@ -177,7 +177,7 @@ export function SolutionSection() {
                       Тогда я поняла — игры не развлечение, а мощный инструмент трансформации.&quot;
                     </blockquote>
 
-                    <div className="flex items-center gap-4 text-sm text-slate-600">
+                    <div className="flex items-center gap-4 text-sm text-muted-foreground">
                       <div className="flex items-center gap-1">
                         <Clock className="w-4 h-4" />
                         15+ лет практики
@@ -209,37 +209,31 @@ export function SolutionSection() {
                       whileHover={{ y: -5 }}
                       transition={{ duration: 0.2 }}
                     >
-                      <Card className="h-full hover:shadow-lg transition-shadow duration-300">
+                      <Card className="h-full glassmorphism-card hover:shadow-2xl transition-all duration-300">
                         <CardContent className="p-6">
                           <div className="mb-4">
-                            <div className={`w-12 h-12 rounded-lg flex items-center justify-center mb-4 ${
-                              index === 0 ? 'bg-green-100' : 
-                              index === 1 ? 'bg-blue-100' : 'bg-purple-100'
-                            }`}>
-                              <IconComponent className={`w-6 h-6 ${
-                                index === 0 ? 'text-green-600' : 
-                                index === 1 ? 'text-blue-600' : 'text-purple-600'
-                              }`} />
+                            <div className={`w-12 h-12 rounded-lg glassmorphism flex items-center justify-center mb-4`}>
+                              <IconComponent className="w-6 h-6 text-primary" />
                             </div>
-                            <h3 className="text-lg font-bold text-slate-800 mb-2">
+                            <h3 className="text-lg font-bold mb-2">
                               {benefit.title}
                             </h3>
-                            <p className="text-sm text-slate-600 font-medium mb-4">
+                            <p className="text-sm text-muted-foreground font-medium mb-4">
                               {benefit.description}
                             </p>
                           </div>
                           
-                          <p className="text-slate-600 text-sm mb-4 leading-relaxed">
+                          <p className="text-muted-foreground text-sm mb-4 leading-relaxed">
                             {benefit.details}
                           </p>
 
                           <div className="space-y-2">
-                            <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">
+                            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
                               Например:
                             </p>
                             {benefit.examples.map((example, idx) => (
-                              <div key={idx} className="flex items-start gap-2 text-sm text-slate-600">
-                                <div className="w-1.5 h-1.5 bg-blue-400 rounded-full mt-2 flex-shrink-0" />
+                              <div key={idx} className="flex items-start gap-2 text-sm text-muted-foreground">
+                                <div className="w-1.5 h-1.5 bg-primary rounded-full mt-2 flex-shrink-0" />
                                 <span>{example}</span>
                               </div>
                             ))}

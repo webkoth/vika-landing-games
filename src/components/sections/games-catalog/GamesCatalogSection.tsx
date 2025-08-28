@@ -108,15 +108,15 @@ export function GamesCatalogSection() {
 
           <motion.h2 
             variants={itemVariants}
-            className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-800 mb-6"
+            className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6"
           >
             Выберите игру под{' '}
-            <span className="text-purple-600">вашу ситуацию</span>
+            <span className="text-gradient">вашу ситуацию</span>
           </motion.h2>
 
           <motion.p 
             variants={itemVariants}
-            className="text-xl text-slate-600 max-w-3xl mx-auto"
+            className="text-xl text-muted-foreground max-w-3xl mx-auto"
           >
             Каждая игра — это путешествие к себе настоящему. Найдите то, что откликается именно вам.
           </motion.p>
@@ -130,16 +130,16 @@ export function GamesCatalogSection() {
           viewport={{ once: true, amount: 0.5 }}
           className="mb-12"
         >
-          <div className="bg-slate-50 rounded-2xl p-6">
+          <div className="glassmorphism-card rounded-2xl p-6">
             <div className="flex items-center gap-2 mb-6">
-              <Filter className="w-5 h-5 text-slate-600" />
-              <span className="font-semibold text-slate-700">Найти подходящую игру:</span>
+              <Filter className="w-5 h-5 text-muted-foreground" />
+              <span className="font-semibold">Найти подходящую игру:</span>
             </div>
 
             <div className="space-y-6">
               {/* Category filter */}
               <div>
-                <h4 className="font-medium text-slate-700 mb-3">По теме:</h4>
+                <h4 className="font-medium mb-3">По теме:</h4>
                 <div className="flex flex-wrap gap-2">
                   <Button
                     variant={selectedCategory === 'all' ? 'default' : 'outline'}
@@ -169,7 +169,7 @@ export function GamesCatalogSection() {
 
               {/* Format filter */}
               <div>
-                <h4 className="font-medium text-slate-700 mb-3">По формату:</h4>
+                <h4 className="font-medium mb-3">По формату:</h4>
                 <div className="flex flex-wrap gap-2">
                   <Button
                     variant={selectedFormat === 'all' ? 'default' : 'outline'}
@@ -199,7 +199,7 @@ export function GamesCatalogSection() {
 
               {/* Duration filter */}
               <div>
-                <h4 className="font-medium text-slate-700 mb-3">По длительности:</h4>
+                <h4 className="font-medium mb-3">По длительности:</h4>
                 <div className="flex flex-wrap gap-2">
                   <Button
                     variant={selectedDuration === 'all' ? 'default' : 'outline'}
@@ -226,8 +226,8 @@ export function GamesCatalogSection() {
             </div>
 
             <div className="mt-6 text-center">
-              <span className="text-sm text-slate-600">
-                Найдено игр: <span className="font-semibold text-blue-600">{filteredGames.length}</span>
+              <span className="text-sm text-muted-foreground">
+                Найдено игр: <span className="font-semibold text-primary">{filteredGames.length}</span>
               </span>
             </div>
           </div>
@@ -260,20 +260,20 @@ export function GamesCatalogSection() {
                   onHoverEnd={() => setHoveredGame(null)}
                   className="h-full"
                 >
-                  <Card className="h-full hover:shadow-xl transition-all duration-300 group cursor-pointer border-slate-200 hover:border-blue-200">
+                  <Card className="h-full glassmorphism-card hover:shadow-2xl transition-all duration-300 group cursor-pointer glassmorphism-hover">
                     <CardContent className="p-6 flex flex-col h-full">
                       {/* Header */}
                       <div className="flex items-start justify-between mb-4">
                         <div className="flex items-center gap-2">
-                          <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
-                            <CategoryIcon className="w-5 h-5 text-blue-600" />
+                          <div className="w-10 h-10 glassmorphism rounded-lg flex items-center justify-center">
+                            <CategoryIcon className="w-5 h-5 text-primary" />
                           </div>
                           <Badge variant="outline" className="text-xs">
                             {GAME_CATEGORIES[game.category].label}
                           </Badge>
                         </div>
                         <div className="text-right">
-                          <div className="text-xl font-bold text-blue-600">
+                          <div className="text-xl font-bold text-primary">
                             {game.price.toLocaleString('ru-RU')} ₽
                           </div>
                         </div>
@@ -281,10 +281,10 @@ export function GamesCatalogSection() {
 
                       {/* Title and description */}
                       <div className="flex-1 mb-4">
-                        <h3 className="text-lg font-bold text-slate-800 mb-2 group-hover:text-blue-600 transition-colors">
+                        <h3 className="text-lg font-bold mb-2 group-hover:text-primary transition-colors">
                           {game.title}
                         </h3>
-                        <p className="text-sm text-slate-600 leading-relaxed mb-4">
+                        <p className="text-sm text-muted-foreground leading-relaxed mb-4">
                           {game.description}
                         </p>
                         
@@ -299,16 +299,16 @@ export function GamesCatalogSection() {
                               className="space-y-3"
                             >
                               <div>
-                                <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">
+                                <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1">
                                   Результат:
                                 </p>
-                                <p className="text-sm text-slate-700">{game.result}</p>
+                                <p className="text-sm text-foreground">{game.result}</p>
                               </div>
                               <div>
-                                <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1">
+                                <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1">
                                   Для кого:
                                 </p>
-                                <p className="text-sm text-slate-700">{game.targetAudience}</p>
+                                <p className="text-sm text-foreground">{game.targetAudience}</p>
                               </div>
                             </motion.div>
                           )}
@@ -316,7 +316,7 @@ export function GamesCatalogSection() {
                       </div>
 
                       {/* Meta info */}
-                      <div className="flex items-center justify-between text-sm text-slate-500 mb-4">
+                      <div className="flex items-center justify-between text-sm text-muted-foreground mb-4">
                         <div className="flex items-center gap-1">
                           <FormatIcon className="w-4 h-4" />
                           <span>{GAME_FORMATS[game.format].label}</span>

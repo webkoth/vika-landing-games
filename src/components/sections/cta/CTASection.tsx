@@ -112,7 +112,7 @@ export function CTASection() {
 
   if (isSubmitted) {
     return (
-      <section id="cta" className="py-20 bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-700">
+      <section id="cta" className="py-20 gradient-accent">
         <div className="container mx-auto px-4 text-center">
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
@@ -120,26 +120,26 @@ export function CTASection() {
             transition={{ duration: 0.5 }}
             className="max-w-2xl mx-auto"
           >
-            <Card className="bg-white/95 backdrop-blur-sm">
+            <Card className="glassmorphism-card">
               <CardContent className="p-12">
                 <motion.div
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   transition={{ delay: 0.2, type: 'spring', stiffness: 200 }}
-                  className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6"
+                  className="w-20 h-20 glassmorphism rounded-full flex items-center justify-center mx-auto mb-6"
                 >
-                  <CheckCircle2 className="w-10 h-10 text-green-600" />
+                  <CheckCircle2 className="w-10 h-10 text-primary" />
                 </motion.div>
                 
-                <h2 className="text-3xl font-bold text-slate-800 mb-4">
+                <h2 className="text-3xl font-bold mb-4">
                   Заявка отправлена! ✨
                 </h2>
                 
-                <p className="text-lg text-slate-600 mb-6">
+                <p className="text-lg text-muted-foreground mb-6">
                   Спасибо за доверие! Я свяжусь с вами в течение 2 часов для уточнения деталей.
                 </p>
                 
-                <div className="space-y-3 text-sm text-slate-600 mb-6">
+                <div className="space-y-3 text-sm text-muted-foreground mb-6">
                   <div className="flex items-center justify-center gap-2">
                     <Phone className="w-4 h-4" />
                     <span>+7 (999) 123-45-67</span>
@@ -150,7 +150,7 @@ export function CTASection() {
                   </div>
                 </div>
 
-                <p className="text-sm text-slate-500 italic">
+                <p className="text-sm text-muted-foreground italic">
                   &quot;Каждое путешествие начинается с одного шага. Вы уже сделали его!&quot; 💙
                 </p>
               </CardContent>
@@ -162,7 +162,7 @@ export function CTASection() {
   }
 
   return (
-    <section id="cta" className="py-20 bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-700 relative overflow-hidden">
+    <section id="cta" className="py-20 gradient-accent relative overflow-hidden">
       {/* Background elements */}
       <div className="absolute inset-0 overflow-hidden">
         <motion.div
@@ -171,7 +171,7 @@ export function CTASection() {
             x: [-10, 10, -10]
           }}
           transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' as const }}
-          className="absolute top-20 left-10 w-32 h-32 bg-white/10 rounded-full blur-xl"
+          className="absolute top-20 left-10 w-32 h-32 bg-primary/10 rounded-full blur-xl"
         />
         <motion.div
           animate={{ 
@@ -179,7 +179,7 @@ export function CTASection() {
             x: [10, -10, 10]
           }}
           transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' as const }}
-          className="absolute bottom-20 right-10 w-24 h-24 bg-purple-300/20 rounded-full blur-xl"
+          className="absolute bottom-20 right-10 w-24 h-24 bg-accent/20 rounded-full blur-xl"
         />
       </div>
 
@@ -192,7 +192,7 @@ export function CTASection() {
           className="text-center mb-12"
         >
           <motion.div variants={itemVariants} className="mb-6">
-            <Badge className="bg-white/20 text-white border-white/30 px-4 py-2">
+            <Badge className="glassmorphism text-primary-foreground border-white/30 px-4 py-2">
               <Sparkles className="w-4 h-4 mr-2" />
               Последний шаг к изменениям
             </Badge>
@@ -200,17 +200,17 @@ export function CTASection() {
 
           <motion.h2 
             variants={itemVariants}
-            className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6"
+            className="text-3xl md:text-4xl lg:text-5xl font-bold text-primary-foreground mb-6"
           >
             Готовы играть в{' '}
-            <span className="bg-gradient-to-r from-yellow-300 to-orange-300 bg-clip-text text-transparent">
+            <span className="text-gradient">
               свою лучшую жизнь?
             </span>
           </motion.h2>
 
           <motion.p 
             variants={itemVariants}
-            className="text-xl text-blue-100 max-w-3xl mx-auto mb-8"
+            className="text-xl text-primary-foreground/80 max-w-3xl mx-auto mb-8"
           >
             Есть силы. Есть выход. Всегда! Выберите удобный для вас способ связи.
           </motion.p>
@@ -224,13 +224,13 @@ export function CTASection() {
           viewport={{ once: true, amount: 0.5 }}
           className="flex justify-center mb-8"
         >
-          <div className="bg-white/10 backdrop-blur-sm rounded-xl p-1 inline-flex">
+          <div className="glassmorphism rounded-xl p-1 inline-flex">
             <button
               onClick={() => setActiveForm('game')}
               className={`px-6 py-3 rounded-lg font-semibold transition-all duration-200 flex items-center gap-2 ${
                 activeForm === 'game'
-                  ? 'bg-white text-blue-600 shadow-lg'
-                  : 'text-white hover:bg-white/10'
+                  ? 'bg-primary-foreground text-primary shadow-lg'
+                  : 'text-primary-foreground hover:bg-white/10'
               }`}
             >
               <Calendar className="w-4 h-4" />
@@ -240,8 +240,8 @@ export function CTASection() {
               onClick={() => setActiveForm('consultation')}
               className={`px-6 py-3 rounded-lg font-semibold transition-all duration-200 flex items-center gap-2 ${
                 activeForm === 'consultation'
-                  ? 'bg-white text-blue-600 shadow-lg'
-                  : 'text-white hover:bg-white/10'
+                  ? 'bg-primary-foreground text-primary shadow-lg'
+                  : 'text-primary-foreground hover:bg-white/10'
               }`}
             >
               <MessageCircle className="w-4 h-4" />
@@ -258,15 +258,15 @@ export function CTASection() {
               initial="hidden"
               animate="visible"
             >
-              <Card className="bg-white/95 backdrop-blur-sm">
+              <Card className="glassmorphism-card">
                 <CardContent className="p-8">
                   {activeForm === 'game' ? (
                     <div>
                       <div className="mb-6">
-                        <h3 className="text-2xl font-bold text-slate-800 mb-2">
+                        <h3 className="text-2xl font-bold mb-2">
                           Запись на игру
                         </h3>
-                        <p className="text-slate-600">
+                        <p className="text-muted-foreground">
                           Выберите игру и оставьте контакты. Я свяжусь с вами для уточнения деталей.
                         </p>
                       </div>
@@ -316,7 +316,7 @@ export function CTASection() {
                         <div>
                           <select
                             {...gameForm.register('gameType')}
-                            className="w-full h-12 px-3 rounded-md border border-slate-300 bg-white text-slate-900"
+                            className="w-full h-12 px-3 rounded-md border border-muted bg-card text-foreground"
                           >
                             <option value="">Выберите тип игры *</option>
                             {gameTypes.map(type => (
@@ -335,13 +335,13 @@ export function CTASection() {
                             placeholder="Опишите коротко вашу ситуацию (необязательно)"
                             {...gameForm.register('message')}
                             rows={3}
-                            className="w-full px-3 py-3 rounded-md border border-slate-300 bg-white text-slate-900 resize-none"
+                            className="w-full px-3 py-3 rounded-md border border-muted bg-card text-foreground resize-none"
                           />
                         </div>
 
                         <Button 
                           type="submit" 
-                          className="w-full h-12 bg-blue-600 hover:bg-blue-700 text-white font-semibold"
+                          className="w-full h-12 gradient-primary text-primary-foreground hover:shadow-xl font-semibold"
                           disabled={isSubmitting}
                         >
                           {isSubmitting ? (
@@ -362,12 +362,12 @@ export function CTASection() {
                     <div>
                       <div className="mb-6">
                         <div className="flex items-center gap-2 mb-2">
-                          <Gift className="w-6 h-6 text-blue-600" />
-                          <h3 className="text-2xl font-bold text-slate-800">
+                          <Gift className="w-6 h-6 text-primary" />
+                          <h3 className="text-2xl font-bold">
                             Бесплатная консультация
                           </h3>
                         </div>
-                        <p className="text-slate-600">
+                        <p className="text-muted-foreground">
                           15 минут, чтобы понять, подходят ли вам игровые методики.
                         </p>
                       </div>
@@ -403,7 +403,7 @@ export function CTASection() {
                         <div>
                           <select
                             {...consultationForm.register('preferredTime')}
-                            className="w-full h-12 px-3 rounded-md border border-slate-300 bg-white text-slate-900"
+                            className="w-full h-12 px-3 rounded-md border border-muted bg-card text-foreground"
                           >
                             <option value="">Удобное время для звонка *</option>
                             {timeSlots.map(slot => (
@@ -422,13 +422,13 @@ export function CTASection() {
                             placeholder="Ваш главный вопрос (необязательно)"
                             {...consultationForm.register('question')}
                             rows={3}
-                            className="w-full px-3 py-3 rounded-md border border-slate-300 bg-white text-slate-900 resize-none"
+                            className="w-full px-3 py-3 rounded-md border border-muted bg-card text-foreground resize-none"
                           />
                         </div>
 
                         <Button 
                           type="submit" 
-                          className="w-full h-12 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold"
+                          className="w-full h-12 gradient-primary text-primary-foreground font-semibold hover:shadow-xl"
                           disabled={isSubmitting}
                         >
                           {isSubmitting ? (
@@ -447,8 +447,8 @@ export function CTASection() {
                     </div>
                   )}
 
-                  <div className="mt-6 pt-6 border-t border-slate-200">
-                    <div className="flex items-center justify-center gap-4 text-sm text-slate-600">
+                  <div className="mt-6 pt-6 border-t border-muted">
+                    <div className="flex items-center justify-center gap-4 text-sm text-muted-foreground">
                       <div className="flex items-center gap-1">
                         <Clock className="w-4 h-4" />
                         <span>Отвечаю в течение 2 часов</span>
@@ -470,44 +470,44 @@ export function CTASection() {
               animate="visible"
               className="space-y-6"
             >
-              <Card className="bg-white/10 backdrop-blur-sm border-white/20">
+              <Card className="glassmorphism border-white/20">
                 <CardContent className="p-8">
-                  <h3 className="text-2xl font-bold text-white mb-6">
+                  <h3 className="text-2xl font-bold text-primary-foreground mb-6">
                     Или свяжитесь со мной напрямую
                   </h3>
                   
                   <div className="space-y-4">
-                    <div className="flex items-center gap-3 text-white">
-                      <div className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center">
+                    <div className="flex items-center gap-3 text-primary-foreground">
+                      <div className="w-10 h-10 glassmorphism rounded-lg flex items-center justify-center">
                         <Phone className="w-5 h-5" />
                       </div>
                       <div>
                         <p className="font-semibold">+7 (999) 123-45-67</p>
-                        <p className="text-blue-100 text-sm">WhatsApp, Telegram, звонок</p>
+                        <p className="text-primary-foreground/70 text-sm">WhatsApp, Telegram, звонок</p>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-3 text-white">
-                      <div className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center">
+                    <div className="flex items-center gap-3 text-primary-foreground">
+                      <div className="w-10 h-10 glassmorphism rounded-lg flex items-center justify-center">
                         <Mail className="w-5 h-5" />
                       </div>
                       <div>
                         <p className="font-semibold">victoria@transformgames.ru</p>
-                        <p className="text-blue-100 text-sm">Отвечаю в течение 2 часов</p>
+                        <p className="text-primary-foreground/70 text-sm">Отвечаю в течение 2 часов</p>
                       </div>
                     </div>
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-r from-yellow-400/20 to-orange-400/20 border-yellow-300/30">
+              <Card className="glassmorphism border-primary/30">
                 <CardContent className="p-8">
                   <div className="text-center">
-                    <Sparkles className="w-12 h-12 text-yellow-300 mx-auto mb-4" />
-                    <h4 className="text-xl font-bold text-white mb-3">
+                    <Sparkles className="w-12 h-12 text-primary mx-auto mb-4" />
+                    <h4 className="text-xl font-bold text-primary-foreground mb-3">
                       Особый подарок
                     </h4>
-                    <p className="text-blue-100 text-sm leading-relaxed">
+                    <p className="text-primary-foreground/70 text-sm leading-relaxed">
                       Каждый, кто запишется на игру в течение этой недели, 
                       получает в подарок мини-книгу &quot;5 шагов к внутренней гармонии&quot;
                     </p>

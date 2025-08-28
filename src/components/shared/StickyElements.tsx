@@ -66,14 +66,14 @@ export function StickyElements() {
                   <div className="flex items-center justify-between">
                     {/* Message */}
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                      <div className="w-10 h-10 bg-primary-foreground/20 rounded-full flex items-center justify-center">
                         <Sparkles className="w-5 h-5 text-white" />
                       </div>
                       <div className="hidden sm:block">
                         <p className="text-white font-semibold">
                           Готовы изменить свою жизнь?
                         </p>
-                        <p className="text-blue-100 text-sm">
+                        <p className="text-primary-foreground/70 text-sm">
                           Запишитесь сейчас и получите подарок!
                         </p>
                       </div>
@@ -90,7 +90,7 @@ export function StickyElements() {
                         variant="outline"
                         size="sm"
                         onClick={() => scrollToSection('#cta')}
-                        className="border-white text-white hover:bg-white/10 hidden sm:flex"
+                        className="border-white text-white hover:bg-primary-foreground/10 hidden sm:flex"
                       >
                         <MessageCircle className="w-4 h-4 mr-2" />
                         Консультация
@@ -98,7 +98,7 @@ export function StickyElements() {
                       <Button
                         size="sm"
                         onClick={() => scrollToSection('#cta')}
-                        className="bg-white text-blue-600 hover:bg-blue-50"
+                        className="bg-primary-foreground text-primary hover:bg-muted"
                       >
                         <Calendar className="w-4 h-4 mr-2" />
                         <span className="hidden sm:inline">Записаться</span>
@@ -106,7 +106,7 @@ export function StickyElements() {
                       </Button>
                       <button
                         onClick={() => setIsCtaMinimized(true)}
-                        className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-white hover:bg-white/30 transition-colors ml-2"
+                        className="w-8 h-8 rounded-full bg-primary-foreground/20 flex items-center justify-center text-white hover:bg-primary-foreground/30 transition-colors ml-2"
                       >
                         <X className="w-4 h-4" />
                       </button>
@@ -117,7 +117,7 @@ export function StickyElements() {
                 <div className="px-4 py-2">
                   <button
                     onClick={() => setIsCtaMinimized(false)}
-                    className="w-full flex items-center justify-center gap-2 text-white hover:bg-white/10 rounded-lg py-1 transition-colors"
+                    className="w-full flex items-center justify-center gap-2 text-white hover:bg-primary-foreground/10 rounded-lg py-1 transition-colors"
                   >
                     <Sparkles className="w-4 h-4" />
                     <span className="text-sm font-medium">Записаться на игру</span>
@@ -167,7 +167,7 @@ export function StickyElements() {
               transition={{ delay: 0.3 }}
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
-              className="w-14 h-14 bg-blue-500 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-shadow group"
+              className="w-14 h-14 bg-primary rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-shadow group"
             >
               <Phone className="w-6 h-6 text-white" />
               <div className="absolute right-full mr-3 bg-black/80 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
@@ -188,7 +188,7 @@ export function StickyElements() {
               transition={{ delay: 0.1 }}
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
-              className="w-12 h-12 bg-slate-600 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-shadow group"
+              className="w-12 h-12 bg-muted rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-shadow group"
             >
               <ArrowUp className="w-5 h-5 text-white" />
               <div className="absolute right-full mr-3 bg-black/80 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
@@ -209,7 +209,7 @@ export function StickyElements() {
             transition={{ duration: 0.3, delay: 0.1 }}
             className="fixed bottom-4 left-4 right-4 z-30 sm:hidden"
           >
-            <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 p-4">
+            <div className="bg-primary-foreground rounded-2xl shadow-2xl border border-slate-200 p-4">
               <div className="grid grid-cols-2 gap-3">
                 <a
                   href="https://wa.me/79991234567"
@@ -222,7 +222,7 @@ export function StickyElements() {
                 </a>
                 <a
                   href="tel:+79991234567"
-                  className="flex items-center justify-center gap-2 bg-blue-500 text-white rounded-xl py-3 font-semibold text-sm hover:bg-blue-600 transition-colors"
+                  className="flex items-center justify-center gap-2 bg-primary text-white rounded-xl py-3 font-semibold text-sm hover:shadow-xl transition-colors"
                 >
                   <Phone className="w-4 h-4" />
                   Звонок

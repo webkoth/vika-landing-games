@@ -61,9 +61,9 @@ export function ProblemAgitationSection() {
   };
 
   return (
-    <section id="agitation" className="py-20 bg-white relative overflow-hidden">
+    <section id="agitation" className="py-20 relative overflow-hidden">
       {/* Background pattern */}
-      <div className="absolute inset-0 bg-gradient-to-b from-white via-slate-50/50 to-white"></div>
+      <div className="absolute inset-0"></div>
       
       <div className="relative z-10 container mx-auto px-4">
         <motion.div
@@ -74,7 +74,7 @@ export function ProblemAgitationSection() {
           className="text-center mb-12"
         >
           <motion.div variants={itemVariants} className="mb-6">
-            <Badge variant="outline" className="bg-red-50 text-red-600 border-red-200 px-4 py-2">
+            <Badge variant="outline" className="glassmorphism text-destructive border-destructive/30 px-4 py-2">
               <AlertTriangle className="w-4 h-4 mr-2" />
               Честная самодиагностика
             </Badge>
@@ -82,14 +82,14 @@ export function ProblemAgitationSection() {
 
           <motion.h2 
             variants={itemVariants}
-            className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-800 mb-6"
+            className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6"
           >
             Узнаёте себя?
           </motion.h2>
 
           <motion.p 
             variants={itemVariants}
-            className="text-xl text-slate-600 max-w-3xl mx-auto mb-8"
+            className="text-xl text-muted-foreground max-w-3xl mx-auto mb-8"
           >
             Отметьте ситуации, которые откликаются. Будьте честны с собой — 
             это первый шаг к изменениям.
@@ -100,13 +100,13 @@ export function ProblemAgitationSection() {
             variants={itemVariants}
             className="max-w-md mx-auto mb-8"
           >
-            <div className="flex justify-between text-sm text-slate-500 mb-2">
+            <div className="flex justify-between text-sm text-muted-foreground mb-2">
               <span>Выбрано: {selectedCount}</span>
               <span>из {CHECKLIST_ITEMS.length}</span>
             </div>
-            <div className="w-full bg-slate-200 rounded-full h-2">
+            <div className="w-full bg-muted rounded-full h-2">
               <motion.div
-                className="bg-gradient-to-r from-blue-500 to-indigo-500 h-2 rounded-full"
+                className="gradient-primary h-2 rounded-full"
                 initial={{ width: 0 }}
                 animate={{ width: `${(selectedCount / CHECKLIST_ITEMS.length) * 100}%` }}
                 transition={{ duration: 0.3 }}
@@ -134,24 +134,24 @@ export function ProblemAgitationSection() {
                 whileTap={{ scale: 0.98 }}
               >
                 <Card
-                  className={`cursor-pointer transition-all duration-300 ${
+                  className={`cursor-pointer transition-all duration-300 glassmorphism-card ${
                     isSelected
-                      ? 'bg-blue-50 border-blue-200 shadow-md ring-2 ring-blue-100'
-                      : 'bg-white border-slate-200 hover:bg-slate-50 hover:border-slate-300'
+                      ? 'border-primary/50 shadow-xl ring-2 ring-primary/20'
+                      : 'hover:border-primary/30'
                   }`}
                   onClick={() => handleItemToggle(item.id)}
                 >
                   <CardContent className="p-4 flex items-start gap-3">
                     <div className="flex-shrink-0 mt-1">
                       {isSelected ? (
-                        <CheckCircle2 className="w-6 h-6 text-blue-600" />
+                        <CheckCircle2 className="w-6 h-6 text-primary" />
                       ) : (
-                        <Circle className="w-6 h-6 text-slate-400" />
+                        <Circle className="w-6 h-6 text-muted-foreground" />
                       )}
                     </div>
                     <div className="flex-1">
                       <p className={`text-sm md:text-base leading-relaxed ${
-                        isSelected ? 'text-blue-900 font-medium' : 'text-slate-700'
+                        isSelected ? 'text-primary font-medium' : 'text-foreground'
                       }`}>
                         {item.text}
                       </p>
@@ -171,30 +171,30 @@ export function ProblemAgitationSection() {
             animate="visible"
             className="max-w-3xl mx-auto"
           >
-            <Card className="bg-gradient-to-br from-slate-50 to-blue-50 border-blue-200 shadow-xl">
+            <Card className="glassmorphism-card gradient-accent border-primary/20 shadow-2xl">
               <CardContent className="p-8 text-center">
                 <motion.div
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   transition={{ delay: 0.2, type: 'spring', stiffness: 200 }}
-                  className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6"
+                  className="w-16 h-16 glassmorphism rounded-full flex items-center justify-center mx-auto mb-6"
                 >
-                  <Heart className="w-8 h-8 text-blue-600" />
+                  <Heart className="w-8 h-8 text-primary" />
                 </motion.div>
 
-                <h3 className="text-2xl font-bold text-slate-800 mb-4">
+                <h3 className="text-2xl font-bold mb-4">
                   Ваш результат: {selectedCount} {selectedCount === 1 ? 'пункт' : selectedCount < 5 ? 'пункта' : 'пунктов'}
                 </h3>
 
-                <p className="text-lg text-slate-700 mb-6 leading-relaxed">
+                <p className="text-lg text-foreground mb-6 leading-relaxed">
                   {result.message}
                 </p>
 
-                <div className="bg-white/60 rounded-lg p-4 mb-6">
-                  <p className="text-sm font-semibold text-blue-700 mb-2">
+                <div className="glassmorphism rounded-lg p-4 mb-6">
+                  <p className="text-sm font-semibold text-primary mb-2">
                     💡 Персональная рекомендация:
                   </p>
-                  <p className="text-sm text-slate-600">
+                  <p className="text-sm text-muted-foreground">
                     {result.recommendation}
                   </p>
                 </div>
@@ -203,7 +203,7 @@ export function ProblemAgitationSection() {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  <button className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors shadow-lg">
+                  <button className="gradient-primary text-primary-foreground px-8 py-3 rounded-lg font-semibold transition-all shadow-lg hover:shadow-xl">
                     Получить помощь сейчас
                   </button>
                 </motion.div>
@@ -220,12 +220,12 @@ export function ProblemAgitationSection() {
           transition={{ delay: 0.5 }}
           className="text-center mt-12"
         >
-          <p className="text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            <span className="font-semibold text-red-600">Каждый день откладывания решения</span>{' '}
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            <span className="font-semibold text-destructive">Каждый день откладывания решения</span>{' '}
             — это упущенные возможности для{' '}
-            <span className="font-semibold text-blue-600">счастья</span>,{' '}
-            <span className="font-semibold text-green-600">любви</span> и{' '}
-            <span className="font-semibold text-purple-600">самореализации</span>.
+            <span className="font-semibold text-primary">счастья</span>,{' '}
+            <span className="font-semibold text-primary">любви</span> и{' '}
+            <span className="font-semibold text-accent">самореализации</span>.
           </p>
         </motion.div>
       </div>

@@ -57,7 +57,7 @@ export function SkeletonLoader({
       {Array.from({ length: lines }).map((_, i) => (
         <motion.div
           key={i}
-          className="h-4 bg-slate-200 rounded"
+          className="h-4 bg-muted rounded"
           animate={{ opacity: [0.5, 1, 0.5] }}
           transition={{
             duration: 1.5,

@@ -75,7 +75,7 @@ export function FAQSection() {
   };
 
   return (
-    <section id="faq" className="py-20 bg-gradient-to-b from-slate-50 to-white">
+    <section id="faq" className="py-20">
       <div className="container mx-auto px-4">
         <motion.div
           variants={containerVariants}
@@ -85,7 +85,7 @@ export function FAQSection() {
           className="text-center mb-12"
         >
           <motion.div variants={itemVariants} className="mb-6">
-            <Badge variant="outline" className="bg-blue-50 text-blue-600 border-blue-200 px-4 py-2">
+            <Badge variant="outline" className="glassmorphism border-primary/30 px-4 py-2">
               <HelpCircle className="w-4 h-4 mr-2" />
               Честные ответы
             </Badge>
@@ -93,14 +93,14 @@ export function FAQSection() {
 
           <motion.h2 
             variants={itemVariants}
-            className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-800 mb-6"
+            className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6"
           >
-            <span className="text-blue-600">Развеиваем сомнения</span>
+            <span className="text-gradient">Развеиваем сомнения</span>
           </motion.h2>
 
           <motion.p 
             variants={itemVariants}
-            className="text-xl text-slate-600 max-w-3xl mx-auto"
+            className="text-xl text-muted-foreground max-w-3xl mx-auto"
           >
             Все ваши вопросы и возражения я слышала множество раз. Вот честные ответы на самые важные из них.
           </motion.p>
@@ -117,7 +117,7 @@ export function FAQSection() {
           <div className="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
             {/* Search */}
             <div className="relative mb-6">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
               <Input
                 placeholder="Поиск по вопросам и ответам..."
                 value={searchQuery}
@@ -128,14 +128,14 @@ export function FAQSection() {
 
             {/* Category filters */}
             <div>
-              <p className="text-sm font-semibold text-slate-700 mb-3">Категории:</p>
+              <p className="text-sm font-semibold mb-3">Категории:</p>
               <div className="flex flex-wrap gap-2">
                 <button
                   onClick={() => setSelectedCategory('all')}
                   className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
                     selectedCategory === 'all'
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                      ? 'gradient-primary text-primary-foreground'
+                      : 'glassmorphism text-muted-foreground hover:bg-muted'
                   }`}
                 >
                   Все вопросы
@@ -148,8 +148,8 @@ export function FAQSection() {
                       onClick={() => setSelectedCategory(key)}
                       className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5 ${
                         selectedCategory === key
-                          ? 'bg-blue-600 text-white'
-                          : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                          ? 'gradient-primary text-primary-foreground'
+                          : 'glassmorphism text-muted-foreground hover:bg-muted'
                       }`}
                     >
                       <IconComponent className="w-3.5 h-3.5" />
@@ -162,11 +162,11 @@ export function FAQSection() {
 
             {/* Results counter */}
             <div className="mt-4 text-center">
-              <span className="text-sm text-slate-600">
+              <span className="text-sm text-muted-foreground">
                 {searchQuery || selectedCategory !== 'all' ? (
-                  <>Найдено: <span className="font-semibold text-blue-600">{filteredFAQs.length}</span> {filteredFAQs.length === 1 ? 'вопрос' : filteredFAQs.length < 5 ? 'вопроса' : 'вопросов'}</>
+                  <>Найдено: <span className="font-semibold text-primary">{filteredFAQs.length}</span> {filteredFAQs.length === 1 ? 'вопрос' : filteredFAQs.length < 5 ? 'вопроса' : 'вопросов'}</>
                 ) : (
-                  <>Всего вопросов: <span className="font-semibold text-blue-600">{FAQ_ITEMS.length}</span></>
+                  <>Всего вопросов: <span className="font-semibold text-primary">{FAQ_ITEMS.length}</span></>
                 )}
               </span>
             </div>

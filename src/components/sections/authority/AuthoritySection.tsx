@@ -155,7 +155,7 @@ export function AuthoritySection() {
   };
 
   return (
-    <section id="authority" className="py-20 bg-gradient-to-b from-slate-50 to-white">
+    <section id="authority" className="py-20">
       <div className="container mx-auto px-4">
         <motion.div
           variants={containerVariants}
@@ -173,7 +173,7 @@ export function AuthoritySection() {
 
           <motion.h2 
             variants={itemVariants}
-            className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-800 mb-6"
+            className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6"
           >
             Почему мне доверяют{' '}
             <span className="text-yellow-600">сложные жизненные истории</span>
@@ -181,7 +181,7 @@ export function AuthoritySection() {
 
           <motion.p 
             variants={itemVariants}
-            className="text-xl text-slate-600 max-w-3xl mx-auto"
+            className="text-xl text-muted-foreground max-w-3xl mx-auto"
           >
             За годы практики я помогла тысячам людей найти ответы на самые важные вопросы. 
             Мой опыт — это ваша уверенность в результате.
@@ -211,17 +211,17 @@ export function AuthoritySection() {
                     <div className="w-12 h-12 bg-yellow-100 rounded-xl flex items-center justify-center mx-auto mb-4">
                       <IconComponent className="w-6 h-6 text-yellow-600" />
                     </div>
-                    <div className="text-3xl font-bold text-slate-800 mb-2">
+                    <div className="text-3xl font-bold mb-2">
                       <AnimatedCounter 
                         end={credential.number} 
                         suffix={credential.suffix}
                         duration={2}
                       />
                     </div>
-                    <div className="font-semibold text-slate-700 mb-2">
+                    <div className="font-semibold text-foreground mb-2">
                       {credential.label}
                     </div>
-                    <p className="text-sm text-slate-500">
+                    <p className="text-sm text-muted-foreground">
                       {credential.description}
                     </p>
                   </CardContent>
@@ -240,25 +240,25 @@ export function AuthoritySection() {
             viewport={{ once: true, amount: 0.3 }}
           >
             <motion.div variants={itemVariants} className="mb-8">
-              <Card className="bg-gradient-to-br from-yellow-50 to-orange-50 border-yellow-200">
+              <Card className="glassmorphism-card gradient-accent border-primary/20">
                 <CardContent className="p-8">
                   <div className="flex items-center gap-4 mb-6">
-                    <div className="w-16 h-16 bg-gradient-to-br from-yellow-400 to-orange-400 rounded-full flex items-center justify-center text-white font-bold text-xl">
+                    <div className="w-16 h-16 gradient-primary rounded-full flex items-center justify-center text-primary-foreground font-bold text-xl">
                       В
                     </div>
                     <div>
-                      <h3 className="text-xl font-bold text-slate-800">Виктория</h3>
-                      <p className="text-slate-600">Практикующий психолог, автор методик</p>
+                      <h3 className="text-xl font-bold">Виктория</h3>
+                      <p className="text-muted-foreground">Практикующий психолог, автор методик</p>
                     </div>
                   </div>
                   
-                  <blockquote className="text-slate-700 leading-relaxed mb-6 italic">
+                  <blockquote className="text-foreground leading-relaxed mb-6 italic">
                     &quot;Моя философия проста: каждый человек уже знает ответы на свои вопросы. 
                     Моя задача — создать безопасное пространство, где эти ответы могут проявиться. 
                     Игровой формат позволяет обойти защиты разума и добраться до истинной мудрости души.&quot;
                   </blockquote>
 
-                  <div className="space-y-3 text-sm text-slate-600">
+                  <div className="space-y-3 text-sm text-muted-foreground">
                     <div className="flex items-center gap-2">
                       <Star className="w-4 h-4 text-yellow-500" />
                       <span>Специализация: семейная терапия, расстановки, трансформационные игры</span>
@@ -285,24 +285,24 @@ export function AuthoritySection() {
             viewport={{ once: true, amount: 0.3 }}
           >
             <motion.div variants={itemVariants}>
-              <h3 className="text-2xl font-bold text-slate-800 mb-6 text-center lg:text-left">
+              <h3 className="text-2xl font-bold mb-6 text-center lg:text-left">
                 Сертификаты и дипломы
               </h3>
               
               <div className="relative">
                 <Card className="overflow-hidden">
                   <CardContent className="p-0">
-                    <div className="aspect-[4/3] bg-gradient-to-br from-blue-50 to-indigo-50 flex items-center justify-center relative">
+                    <div className="aspect-[4/3] glassmorphism-card flex items-center justify-center relative">
                       {/* Mock certificate */}
                       <div className="text-center p-8">
-                        <Award className="w-16 h-16 text-blue-600 mx-auto mb-4" />
-                        <h4 className="text-lg font-bold text-slate-800 mb-2">
+                        <Award className="w-16 h-16 text-primary mx-auto mb-4" />
+                        <h4 className="text-lg font-bold mb-2">
                           {certificates[currentCertificate].title}
                         </h4>
-                        <p className="text-slate-600 mb-2">
+                        <p className="text-muted-foreground mb-2">
                           {certificates[currentCertificate].institution}
                         </p>
-                        <p className="text-sm text-slate-500">
+                        <p className="text-sm text-muted-foreground">
                           {certificates[currentCertificate].year} год
                         </p>
                         <Button 
@@ -318,16 +318,16 @@ export function AuthoritySection() {
                       {/* Navigation arrows */}
                       <button
                         onClick={prevCertificate}
-                        className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-white rounded-full shadow-md flex items-center justify-center hover:bg-slate-50 transition-colors"
+                        className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 glassmorphism rounded-full shadow-md flex items-center justify-center glassmorphism-hover transition-colors"
                       >
-                        <ChevronLeft className="w-4 h-4 text-slate-600" />
+                        <ChevronLeft className="w-4 h-4 text-muted-foreground" />
                       </button>
                       
                       <button
                         onClick={nextCertificate}
-                        className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-white rounded-full shadow-md flex items-center justify-center hover:bg-slate-50 transition-colors"
+                        className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 glassmorphism rounded-full shadow-md flex items-center justify-center glassmorphism-hover transition-colors"
                       >
-                        <ChevronRight className="w-4 h-4 text-slate-600" />
+                        <ChevronRight className="w-4 h-4 text-muted-foreground" />
                       </button>
                     </div>
                   </CardContent>
@@ -340,7 +340,7 @@ export function AuthoritySection() {
                       key={index}
                       onClick={() => setCurrentCertificate(index)}
                       className={`w-2 h-2 rounded-full transition-colors ${
-                        currentCertificate === index ? 'bg-blue-600' : 'bg-slate-300'
+                        currentCertificate === index ? 'bg-primary' : 'bg-muted'
                       }`}
                     />
                   ))}

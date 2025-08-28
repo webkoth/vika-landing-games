@@ -77,16 +77,16 @@ export function Navigation() {
               className="flex items-center gap-2"
             >
               <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-full flex items-center justify-center">
-                <Heart className="w-5 h-5 text-white" />
+                <Heart className="w-5 h-5 text-primary-foreground" />
               </div>
               <div className="hidden sm:block">
                 <h1 className={`font-bold text-lg transition-colors ${
-                  isScrolled ? 'text-slate-800' : 'text-white'
+                  isScrolled ? 'text-foreground' : 'text-primary-foreground'
                 }`}>
                   Виктория
                 </h1>
                 <p className={`text-xs transition-colors ${
-                  isScrolled ? 'text-slate-600' : 'text-blue-100'
+                  isScrolled ? 'text-muted-foreground' : 'text-primary-foreground/70'
                 }`}>
                   Трансформационные игры
                 </p>
@@ -102,11 +102,11 @@ export function Navigation() {
                   className={`px-4 py-2 rounded-lg font-medium transition-all duration-200 ${
                     activeSection === item.id
                       ? isScrolled
-                        ? 'bg-blue-600 text-white'
-                        : 'bg-white/20 text-white'
+                        ? 'bg-primary text-primary-foreground'
+                        : 'bg-white/20 text-primary-foreground'
                       : isScrolled
-                        ? 'text-slate-600 hover:text-blue-600 hover:bg-blue-50'
-                        : 'text-white/80 hover:text-white hover:bg-white/10'
+                        ? 'text-muted-foreground hover:text-primary hover:bg-muted'
+                        : 'text-primary-foreground/80 hover:text-primary-foreground hover:bg-white/10'
                   }`}
                 >
                   {item.label}
@@ -122,8 +122,8 @@ export function Navigation() {
                 onClick={() => scrollToSection('#cta')}
                 className={`border-2 transition-colors ${
                   isScrolled
-                    ? 'border-blue-600 text-blue-600 hover:bg-blue-50'
-                    : 'border-white text-white hover:bg-white/10'
+                    ? 'border-primary text-primary hover:bg-muted'
+                    : 'border-white text-primary-foreground hover:bg-white/10'
                 }`}
               >
                 <MessageCircle className="w-4 h-4 mr-2" />
@@ -132,7 +132,7 @@ export function Navigation() {
               <Button
                 size="sm"
                 onClick={() => scrollToSection('#cta')}
-                className="bg-blue-600 hover:bg-blue-700 text-white"
+                className="bg-primary hover:shadow-xl text-primary-foreground"
               >
                 <Calendar className="w-4 h-4 mr-2" />
                 Записаться
@@ -144,8 +144,8 @@ export function Navigation() {
               onClick={() => setIsOpen(!isOpen)}
               className={`lg:hidden w-10 h-10 rounded-lg flex items-center justify-center transition-colors ${
                 isScrolled
-                  ? 'text-slate-600 hover:bg-slate-100'
-                  : 'text-white hover:bg-white/10'
+                  ? 'text-muted-foreground hover:bg-muted'
+                  : 'text-primary-foreground hover:bg-white/10'
               }`}
             >
               {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -180,16 +180,16 @@ export function Navigation() {
                 <div className="flex items-center justify-between mb-8">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-full flex items-center justify-center">
-                      <Heart className="w-5 h-5 text-white" />
+                      <Heart className="w-5 h-5 text-primary-foreground" />
                     </div>
                     <div>
-                      <h2 className="font-bold text-slate-800">Виктория</h2>
-                      <p className="text-sm text-slate-600">Трансформационные игры</p>
+                      <h2 className="font-bold text-foreground">Виктория</h2>
+                      <p className="text-sm text-muted-foreground">Трансформационные игры</p>
                     </div>
                   </div>
                   <button
                     onClick={() => setIsOpen(false)}
-                    className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-600 hover:bg-slate-100"
+                    className="w-8 h-8 rounded-lg flex items-center justify-center text-muted-foreground hover:bg-muted"
                   >
                     <X className="w-5 h-5" />
                   </button>
@@ -206,8 +206,8 @@ export function Navigation() {
                       onClick={() => scrollToSection(item.href)}
                       className={`w-full text-left px-4 py-3 rounded-lg font-medium transition-colors ${
                         activeSection === item.id
-                          ? 'bg-blue-600 text-white'
-                          : 'text-slate-700 hover:bg-slate-100'
+                          ? 'bg-primary text-primary-foreground'
+                          : 'text-foreground hover:bg-muted'
                       }`}
                     >
                       {item.label}
@@ -221,7 +221,7 @@ export function Navigation() {
                     variant="outline"
                     size="lg"
                     onClick={() => scrollToSection('#cta')}
-                    className="w-full border-blue-600 text-blue-600 hover:bg-blue-50"
+                    className="w-full border-primary text-primary hover:bg-muted"
                   >
                     <MessageCircle className="w-4 h-4 mr-2" />
                     Бесплатная консультация
@@ -229,7 +229,7 @@ export function Navigation() {
                   <Button
                     size="lg"
                     onClick={() => scrollToSection('#cta')}
-                    className="w-full bg-blue-600 hover:bg-blue-700 text-white"
+                    className="w-full bg-primary hover:shadow-xl text-primary-foreground"
                   >
                     <Calendar className="w-4 h-4 mr-2" />
                     Записаться на игру
@@ -238,7 +238,7 @@ export function Navigation() {
 
                 {/* Contact Info */}
                 <div className="mt-8 pt-8 border-t border-slate-200">
-                  <div className="space-y-3 text-sm text-slate-600">
+                  <div className="space-y-3 text-sm text-muted-foreground">
                     <div className="flex items-center gap-2">
                       <Phone className="w-4 h-4" />
                       <span>+7 (999) 123-45-67</span>

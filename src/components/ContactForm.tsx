@@ -107,7 +107,7 @@ export function ContactForm({
           <div className="flex flex-col items-center justify-center py-8">
             <CheckCircle className="h-16 w-16 text-green-500 mb-4" />
             <h3 className="text-xl font-bold mb-2">Заявка отправлена!</h3>
-            <p className="text-center text-slate-600">
+            <p className="text-center text-muted-foreground">
               Мы свяжемся с вами в ближайшее время для уточнения деталей
             </p>
           </div>
